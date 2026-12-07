@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { categories } from "../../lib/categories";
+import { productsInCategory } from "../../lib/products";
+---
+<Base title={`Categories | ${siteName}`} description="Scraping, proxy, and data pipeline categories in the DataHelm directory.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Categories</span></nav>
+  <h1>Categories</h1>
+  <ul class="cat-grid">
+    {categories.map((category) => (
+      <li><a href={`/categories/${category.slug}/`}><span class="glyph">{category.icon}</span><strong>{category.name}</strong><span>{category.summary}</span><em>{productsInCategory(category.name).length} products →</em></a></li>
+    ))}
+  </ul>
+</Base>

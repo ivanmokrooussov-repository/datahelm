@@ -1,0 +1,77 @@
+---
+import Base from "../../layouts/Base.astro";
+import Visit from "../../components/Visit.astro";
+import { affiliateDisclosure, siteUrl } from "../../config";
+import { categoryByName } from "../../lib/categories";
+import { comparisons } from "../../lib/comparisons";
+import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
+import { anyAffiliate } from "../../lib/links";
+import { primaryCategory, productsInCategory, sortedProducts } from "../../lib/products";
+export function getStaticPaths() {
+  return sortedProducts.map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+const { product } = Astro.props;
+const category = categoryByName(primaryCategory(product))!;
+const others = productsInCategory(category.name).filter((item) => item.id !== product.id);
+const pairs = comparisons.filter((pair) => pair.left === product.id || pair.right === product.id);
+const pageUrl = new URL(`/services/${product.id}/`, siteUrl).href;
+---
+<Base
+  title={`${product.name}: free plan and sources | DataHelm`}
+  description={`${product.description} Checked ${longDate(product.date_verified)}.`}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
+      { "@type": "ListItem", position: 2, name: category.name, item: new URL(`/categories/${category.slug}/`, siteUrl).href },
+      { "@type": "ListItem", position: 3, name: product.name, item: pageUrl },
+    ],
+  }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${category.slug}/`}>{category.name}</a> / <span>{product.name}</span></nav>
+  <div class="tool-head">
+    <span class="glyph" aria-hidden="true">{category.icon}</span>
+    <div><h1>{product.name}</h1><p class="lede">{product.description}</p></div>
+  </div>
+  {anyAffiliate([product]) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <p><Visit product={product} /></p>
+  <table class="facts-table">
+    <caption>What the vendor's pages showed on {longDate(product.date_verified)}</caption>
+    <tbody>
+      <tr><th scope="row">Free plan</th><td><span class={`pill free-${product.free_tier}`}>{FREE_LABEL[product.free_tier]}</span></td></tr>
+      <tr><th scope="row">What it covers</th><td>{product.free_note}</td></tr>
+      <tr><th scope="row">How they charge</th><td>{product.pricing_model}</td></tr>
+      {product.starting_price && (
+        <tr>
+          <th scope="row">Starting price</th>
+          <td><strong>{product.starting_price.summary}.</strong> {product.starting_price.detail} Checked {longDate(product.date_verified)}.</td>
+        </tr>
+      )}
+      <tr><th scope="row">Open source</th><td>{OSS_LABEL[product.open_source]}</td></tr>
+      {product.repo_url && <tr><th scope="row">Code</th><td><a href={product.repo_url} rel="noopener" target="_blank">{sourceLabel(product.repo_url)}</a></td></tr>}
+      <tr><th scope="row">Also listed under</th><td>{product.categories.join(", ")}</td></tr>
+      <tr><th scope="row">Last checked</th><td>{longDate(product.date_verified)}</td></tr>
+    </tbody>
+  </table>
+  <p class="small">A starting price is shown only when the official pricing page listed one on the check date. Confirm the current plan on the vendor’s site before you buy. <a href="/methodology/">How we check</a>.</p>
+  <h2>Pages checked</h2>
+  <ul class="links">{product.source_urls.map((url) => <li><a href={url} rel="noopener nofollow" target="_blank">{sourceLabel(url)}</a></li>)}</ul>
+  <p><a href={`/alternatives/${product.id}/`}>Alternatives to {product.name}</a></p>
+  {pairs.length > 0 && (
+    <>
+      <h2>Side by side</h2>
+      <ul class="chips">{pairs.map((pair) => {
+        const otherId = pair.left === product.id ? pair.right : pair.left;
+        const other = sortedProducts.find((item) => item.id === otherId)!;
+        return <li><a href={`/compare/${pair.slug}/`}>{product.name} vs {other.name}</a></li>;
+      })}</ul>
+    </>
+  )}
+  {others.length > 0 && (
+    <>
+      <h2>More in {category.name}</h2>
+      <ul class="chips">{others.map((item) => <li><a href={`/services/${item.id}/`}>{item.name}</a></li>)}</ul>
+    </>
+  )}
+</Base>

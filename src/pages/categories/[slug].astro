@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import Directory from "../../components/Directory.astro";
+import { siteName, sites } from "../../config";
+import { categories } from "../../lib/categories";
+import { productsInCategory } from "../../lib/products";
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props;
+const count = productsInCategory(category.name).length;
+---
+<Base title={`${category.name} | ${siteName}`} description={`${category.summary} ${count} products, alphabetical, from each vendor's own page.`} wide>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/categories/">Categories</a> / <span>{category.name}</span></nav>
+  <h1>{category.name}</h1>
+  <p class="lede">{category.summary} {count} products. The list below is filtered to this category. You can search inside it.</p>
+  {category.slug === "scraping" && <p><a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a> also mentions some of these products in its AI software directory. The facts on this page are checked separately.</p>}
+  <Directory initialCategory={category.name} />
+</Base>

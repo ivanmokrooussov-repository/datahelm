@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import Directory from "../components/Directory.astro";
+import { siteName, sites } from "../config";
+import { sortedProducts } from "../lib/products";
+---
+<Base title={`Directory | ${siteName}`} description={`Scraping APIs, proxy providers, and data pipeline tools. Free-plan facts are copied from each vendor's own page. Alphabetical.`} wide>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Directory</span></nav>
+  <h1>Directory</h1>
+  <p class="lede">{sortedProducts.length} products. A row says unknown when the page we opened did not say. Nothing is ranked. <a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a> lists some of the same names inside a broader AI software directory. The notes here are the free plan, the official URL, and the date we checked.</p>
+  <Directory />
+</Base>

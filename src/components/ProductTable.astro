@@ -1,0 +1,30 @@
+---
+import Visit from "./Visit.astro";
+import { categoryByName } from "../lib/categories";
+import { FREE_LABEL, longDate } from "../lib/format";
+import { primaryCategory } from "../lib/products";
+import type { Product } from "../lib/types";
+interface Props { list: Product[] }
+const { list } = Astro.props;
+---
+<div class="table-scroll">
+  <table class="tools">
+    <thead>
+      <tr><th>Name</th><th>Category</th><th>Free?</th><th>Checked</th><th></th></tr>
+    </thead>
+    <tbody>
+      {list.map((product) => {
+        const category = categoryByName(primaryCategory(product))!;
+        return (
+          <tr>
+            <td><a href={`/services/${product.id}/`}>{product.name}</a></td>
+            <td><a href={`/categories/${category.slug}/`}>{category.name}</a></td>
+            <td><span class={`pill free-${product.free_tier}`}>{FREE_LABEL[product.free_tier]}</span></td>
+            <td>{longDate(product.date_verified)}</td>
+            <td><Visit product={product} /></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

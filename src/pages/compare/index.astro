@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { comparisons } from "../../lib/comparisons";
+import { requireProduct } from "../../lib/products";
+---
+<Base title={`Compare | ${siteName}`} description="Side-by-side pages for scraping, proxy, and pipeline products. Each table is the vendors' own pages. No winner is picked.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare</span></nav>
+  <h1>Compare</h1>
+  <p class="lede">Each page puts two vendors' own facts in one table. It does not pick a winner.</p>
+  <ul class="guide-list">
+    {comparisons.map((pair) => {
+      const left = requireProduct(pair.left);
+      const right = requireProduct(pair.right);
+      return <li><a href={`/compare/${pair.slug}/`}><strong>{left.name} vs {right.name}</strong><span>{pair.description}</span></a></li>;
+    })}
+  </ul>
+</Base>

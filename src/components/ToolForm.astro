@@ -1,0 +1,160 @@
+---
+import { formFields } from "../lib/forms";
+import type { Tool } from "../lib/tools";
+interface Props { tool: Tool }
+const { tool } = Astro.props;
+const fields = formFields[tool.slug];
+if (!fields) throw new Error(`No form for ${tool.slug}`);
+---
+<p class="note-local"><strong>On this device.</strong> {tool.localNote}</p>
+<form class="tool-form" id="tool" data-tool={tool.slug}>
+  {fields.map((field) => (
+    <label class={field.type === "checkbox" ? "check" : undefined}>
+      {field.type === "checkbox" ? (
+        <input type="checkbox" name={field.name} />
+      ) : null}
+      <span>{field.label}{field.hint && <span class="hint"> {field.hint}</span>}</span>
+      {field.type === "textarea" && <textarea name={field.name} placeholder={field.placeholder}></textarea>}
+      {field.type === "text" && <input type="text" name={field.name} placeholder={field.placeholder} autocomplete="off" />}
+      {field.type === "number" && <input type="number" name={field.name} placeholder={field.placeholder} step="any" inputmode="decimal" />}
+      {field.type === "select" && field.options && (
+        <select name={field.name}>
+          {field.options.map((option) => <option value={option.value}>{option.label}</option>)}
+        </select>
+      )}
+    </label>
+  ))}
+  <div class="actions">
+    <button class="btn" type="submit">Run</button>
+    <button class="btn ghost" type="button" id="example">Try an example</button>
+    <button class="btn ghost" type="button" id="copy" hidden>Copy result</button>
+    <button class="btn ghost" type="button" id="download" hidden>Download</button>
+  </div>
+</form>
+<div id="tool-error" class="err" hidden role="alert"></div>
+<div id="tool-result" aria-live="polite"></div>
+<script>
+  import { examples } from "../lib/forms";
+  import { runTool } from "../scripts/run";
+  const form = document.getElementById("tool") as HTMLFormElement;
+  const errorBox = document.getElementById("tool-error") as HTMLElement;
+  const result = document.getElementById("tool-result") as HTMLElement;
+  const copyButton = document.getElementById("copy") as HTMLButtonElement;
+  const downloadButton = document.getElementById("download") as HTMLButtonElement;
+  const slug = form.dataset.tool || "";
+  let latest = "";
+  let filename = "result.txt";
+
+  function readFields(): Record<string, string> {
+    const data: Record<string, string> = {};
+    for (const element of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[name]")) {
+      if (element instanceof HTMLInputElement && element.type === "checkbox") data[element.name] = element.checked ? "on" : "";
+      else data[element.name] = element.value;
+    }
+    return data;
+  }
+
+  function fill(sample: Record<string, string>) {
+    for (const element of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("[name]")) {
+      if (element instanceof HTMLInputElement && element.type === "checkbox") element.checked = sample[element.name] === "on";
+      else if (sample[element.name] !== undefined) element.value = sample[element.name];
+    }
+  }
+
+  function show(output: ReturnType<typeof runTool>) {
+    result.replaceChildren();
+    copyButton.hidden = true;
+    downloadButton.hidden = true;
+    if (!output.ok) {
+      errorBox.hidden = false;
+      errorBox.textContent = output.error || "That could not be read.";
+      latest = "";
+      return;
+    }
+    errorBox.hidden = true;
+    latest = output.text || "";
+    filename = output.filename || "result.txt";
+    if (output.tone) {
+      const banner = document.createElement("p");
+      banner.className = output.tone === "bad" ? "result-bad" : "result-ok";
+      banner.textContent = output.text || "";
+      result.append(banner);
+    } else if (output.text) {
+      const box = document.createElement("textarea");
+      box.className = "out";
+      box.readOnly = true;
+      box.value = output.text;
+      box.setAttribute("aria-label", "Result");
+      result.append(box);
+      copyButton.hidden = false;
+      downloadButton.hidden = false;
+    }
+    if (output.table && output.table.length) {
+      const wrap = document.createElement("div");
+      wrap.className = "table-scroll preview";
+      const table = document.createElement("table");
+      table.className = "tools";
+      const head = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      for (const cell of output.table[0]) {
+        const th = document.createElement("th");
+        th.textContent = cell;
+        th.scope = "col";
+        headRow.append(th);
+      }
+      head.append(headRow);
+      const body = document.createElement("tbody");
+      for (const row of output.table.slice(1, 21)) {
+        const tr = document.createElement("tr");
+        for (const cell of row) {
+          const td = document.createElement("td");
+          td.textContent = cell;
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+      table.append(head, body);
+      wrap.append(table);
+      result.append(wrap);
+      if (output.table.length > 21) {
+        const more = document.createElement("p");
+        more.className = "small";
+        more.textContent = `Showing the first 20 rows of ${output.table.length - 1}. The full text is in the box above.`;
+        result.append(more);
+      }
+    }
+    if (output.notes?.length) {
+      const list = document.createElement("ul");
+      list.className = "tool-notes";
+      for (const note of output.notes) {
+        const item = document.createElement("li");
+        item.textContent = note;
+        list.append(item);
+      }
+      result.append(list);
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    show(runTool(slug, readFields()));
+  });
+  document.getElementById("example")?.addEventListener("click", () => {
+    fill(examples[slug] || {});
+    show(runTool(slug, readFields()));
+  });
+  copyButton.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(latest);
+    copyButton.textContent = "Copied";
+    setTimeout(() => { copyButton.textContent = "Copy result"; }, 1200);
+  });
+  downloadButton.addEventListener("click", () => {
+    const blob = new Blob([latest], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+</script>

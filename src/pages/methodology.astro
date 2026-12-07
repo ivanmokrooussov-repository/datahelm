@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteName } from "../config";
+---
+<Base title={`Methodology | ${siteName}`} description={`How ${siteName} checks a vendor page, what “free plan” means, and what the site refuses to invent.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Methodology</span></nav>
+  <h1>Methodology</h1>
+  <p class="lede">The directory is a reading of public pages, with the date of the reading. It is not a test of which product works better.</p>
+  <h2>What gets copied</h2>
+  <ul>
+    <li>Whether the page describes a free plan, a trial, neither, or does not say.</li>
+    <li>The sentence about what that offer covers, in our words, tied to that page.</li>
+    <li>The official URL, with no tracking parameters.</li>
+    <li>A starting price only when the pricing page showed one. The amount is written as USD or EUR, and the page is linked.</li>
+  </ul>
+  <h2>What does not get copied</h2>
+  <ul>
+    <li>Star ratings, review scores, and “most popular” badges.</li>
+    <li>A price we did not see on the page that day.</li>
+    <li>A success rate, a pool size, or a speed, unless a specific row needs none of those. This edition leaves them out.</li>
+    <li>A winner on a comparison. The table is the two rows, side by side.</li>
+  </ul>
+  <h2>Labels</h2>
+  <p><strong>Free plan</strong> means the page describes an allowance you can keep, even if it is small. <strong>Trial only</strong> means a block of credits or a short window, not a plan that renews. <strong>No free plan found</strong> means the page said there is not one, or described a zero-fee account that still includes nothing to spend. <strong>Unknown</strong> means the page did not render or did not say.</p>
+  <p><strong>Open source</strong> means the vendor's page, or the repository it links, says the code is published. The license name is in the note when we saw it. A source-available license is not the same as an OSI-approved one, and the note says so when that was the case.</p>
+  <p>“Best for” on a collection is the rule at the top of that page. Products are still alphabetical.</p>
+  <h2>Tools</h2>
+  <p>A tool is included only if the result is computed from what you typed. The cost calculator does not contain a vendor's rate. The sitemap builder does not invent a last-modified date. The robots.txt tester does not fetch a website.</p>
+</Base>

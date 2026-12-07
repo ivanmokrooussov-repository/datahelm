@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { guides } from "../../lib/guides";
+---
+<Base title={`Guides | ${siteName}`} description="Plain-language guides to scraping, proxies, CSV files, and no-code automation. General information, not legal advice.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Guides</span></nav>
+  <h1>Guides</h1>
+  <p class="lede">Short pages in ordinary language. The legal page is general information, not advice for your situation.</p>
+  <ul class="guide-list">
+    {guides.map((guide) => (
+      <li><a href={`/guides/${guide.slug}/`}><strong>{guide.h1}</strong><span>{guide.description}</span></a></li>
+    ))}
+  </ul>
+</Base>
