@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { collections } from "../../lib/collections";
+---
+<Base title={`Collections | ${siteName}`} description="Best-for collections. Each one follows a rule taken from the vendors' own pages. Alphabetical, not a ranking.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Collections</span></nav>
+  <h1>Collections</h1>
+  <p class="lede">“Best for” means the vendor’s page matches the rule. It is not a score, and the names stay alphabetical.</p>
+  <ul class="guide-list">
+    {collections.map((collection) => (
+      <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+    ))}
+  </ul>
+</Base>

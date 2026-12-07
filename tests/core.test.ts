@@ -1,0 +1,172 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { affiliateLinks } from "../src/config.ts";
+import { cleanCsv, csvToJson, jsonToCsv, parseCsv, stringifyCsv } from "../src/lib/csv.ts";
+import { formatJson, jsonToXmlText, jsonToYaml, xmlToJsonText, yamlToJson } from "../src/lib/convert.ts";
+import { mergeColumns, splitColumn } from "../src/lib/columns.ts";
+import { estimateScrape } from "../src/lib/cost.ts";
+import { explainCron } from "../src/lib/cron.ts";
+import { htmlTablesToCsv } from "../src/lib/html-table.ts";
+import { runJmesPath } from "../src/lib/query.ts";
+import { testRegex } from "../src/lib/regex.ts";
+import { testRobots } from "../src/lib/robots.ts";
+import { buildSitemap, extractSitemapUrls } from "../src/lib/sitemap.ts";
+import { transformLines } from "../src/lib/text.ts";
+import { cleanUrlList } from "../src/lib/urls.ts";
+import { visitLink } from "../src/lib/links.ts";
+import { sortedProducts } from "../src/lib/products.ts";
+import { tools } from "../src/lib/tools.ts";
+import { comparisons } from "../src/lib/comparisons.ts";
+import { collections } from "../src/lib/collections.ts";
+import { guides } from "../src/lib/guides.ts";
+import { examples } from "../src/lib/forms.ts";
+import { runTool } from "../src/scripts/run.ts";
+
+test("affiliate map is empty and visit links stay official", () => {
+  assert.deepEqual(affiliateLinks, {});
+  for (const product of sortedProducts) {
+    const link = visitLink(product);
+    assert.equal(link.affiliate, false);
+    assert.equal(link.href, product.official_url);
+    assert.equal(new URL(product.official_url).search, "");
+  }
+});
+
+test("directory, tools, guides, and comparisons load", () => {
+  assert.ok(sortedProducts.length >= 20);
+  assert.equal(tools.length, 17);
+  assert.ok(guides.length >= 7);
+  assert.ok(comparisons.length >= 8);
+  assert.ok(collections.length >= 5);
+  const names = sortedProducts.map((product) => product.name);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })));
+});
+
+test("csv quotes, newlines, and json conversion", () => {
+  const csv = 'name,note\nAda,"hello, world"\n"Lin\nbreak","quote ""here"""\n';
+  const rows = parseCsv(csv);
+  assert.equal(rows[1][1], "hello, world");
+  assert.equal(rows[2][0], "Lin\nbreak");
+  assert.equal(rows[2][1], 'quote "here"');
+  const json = csvToJson(csv) as { name: string; note: string }[];
+  assert.equal(json[0].name, "Ada");
+  const back = jsonToCsv(JSON.stringify([{ name: "Ada", note: "hello, world" }]));
+  assert.equal(parseCsv(back)[1][1], "hello, world");
+  const cleaned = cleanCsv(" a , b \n a , b \n c , d \n", { trim: true, dedupe: true });
+  assert.equal(cleaned.removed, 1);
+  assert.equal(cleaned.rows.length, 2);
+  assert.equal(stringifyCsv([["a", "b;c"]], ";"), 'a;"b;c"');
+});
+
+test("json formatter, yaml, and xml round-trip the simple cases", () => {
+  const pretty = formatJson('{"b":1,"a":[2]}', 2);
+  assert.equal(pretty.ok, true);
+  assert.match(pretty.text, /\n/);
+  const mini = formatJson(pretty.text, null);
+  assert.equal(mini.text, '{"b":1,"a":[2]}');
+  assert.equal(formatJson("{", 2).ok, false);
+  const yaml = jsonToYaml('{"name":"Ada","n":2}');
+  assert.equal(yaml.ok, true);
+  assert.match(yamlToJson(yaml.text).text, /"name": "Ada"/);
+  const xml = jsonToXmlText('{"name":"A & B","ok":true}');
+  assert.match(xml.text, /A &amp; B/);
+  const back = xmlToJsonText(xml.text);
+  assert.equal(back.ok, true);
+  assert.match(back.text, /A & B/);
+});
+
+test("columns split and merge", () => {
+  const split = splitColumn('city\n"Paris, France"\n"Lima, Peru"\n', { column: "city", separator: ", ", headers: true });
+  const rows = parseCsv(split);
+  assert.deepEqual(rows[0], ["city_1", "city_2"]);
+  assert.equal(rows[1][0], "Paris");
+  const merged = mergeColumns("a,b\n1,2\n3,4\n", { columns: "1, 2", separator: "-", headers: true, name: "pair" });
+  assert.equal(parseCsv(merged)[1][0], "1-2");
+});
+
+test("lines, regex captures, and jmespath", () => {
+  const lines = transformLines("b\na\na\n\n", { dedupe: true, sort: "asc", textCase: "upper", trim: true, dropEmpty: true });
+  assert.equal(lines.text, "A\nB");
+  const found = testRegex("(\\w+)@(\\w+)", "", "ada@example and lin@example");
+  assert.equal(found.ok, true);
+  assert.equal(found.matches.length, 2);
+  assert.match(found.csv, /ada,example/);
+  const query = runJmesPath('{"people":[{"name":"Ada","age":36},{"name":"Bea","age":20}]}', "people[?age > `30`].name");
+  assert.equal(query.ok, true);
+  assert.deepEqual(JSON.parse(query.text), ["Ada"]);
+});
+
+test("html table extraction ignores scripts", () => {
+  const html = "<script>1,2</script><table><tr><th>Name</th><th>City</th></tr><tr><td>Ada &amp; Co</td><td>Paris</td></tr></table>";
+  const tables = htmlTablesToCsv(html);
+  assert.equal(tables.length, 1);
+  assert.equal(tables[0].rows[1][0], "Ada & Co");
+  assert.match(tables[0].csv, /Paris/);
+});
+
+test("url cleaner strips tracking parameters and rejects junk", () => {
+  const result = cleanUrlList("https://Example.com/a/?utm_source=x&id=1#top\nnot a url\nhttps://example.com/a/?id=1\n", {
+    stripTracking: true,
+    stripAllQuery: false,
+    stripHash: true,
+    lowercaseHost: true,
+    dropTrailingSlash: false,
+    dedupe: true,
+    sort: false,
+    extraParams: [],
+  });
+  assert.equal(result.urls.length, 1);
+  assert.equal(result.urls[0], "https://example.com/a/?id=1");
+  assert.equal(result.rejected.length, 1);
+  assert.ok(result.removedParams >= 1);
+});
+
+test("robots.txt allows and blocks with the longest rule", () => {
+  const file = ["User-agent: *", "Disallow: /private", "Allow: /private/public", "", "User-agent: BadBot", "Disallow: /"].join("\n");
+  assert.equal(testRobots(file, "https://example.com/about", "Googlebot").allowed, true);
+  assert.equal(testRobots(file, "https://example.com/private/secret", "Googlebot").allowed, false);
+  assert.equal(testRobots(file, "https://example.com/private/public", "Googlebot").allowed, true);
+  const blocked = testRobots(file, "https://example.com/about", "BadBot");
+  assert.equal(blocked.allowed, false);
+  assert.match(blocked.group, /BadBot/);
+  const empty = testRobots("User-agent: *\nDisallow:", "https://example.com/a", "*");
+  assert.equal(empty.allowed, true);
+});
+
+test("sitemap build and extract", () => {
+  const built = buildSitemap("https://example.com/a\nnotaurl\nhttps://example.com/b?x=1\n", "2026-12-07");
+  assert.equal(built.urls.length, 2);
+  assert.deepEqual(built.skipped, ["notaurl"]);
+  assert.match(built.xml, /<lastmod>2026-12-07<\/lastmod>/);
+  assert.deepEqual(extractSitemapUrls(built.xml), built.urls);
+  const escaped = extractSitemapUrls("<urlset><url><loc>https://example.com/a?q=1&amp;b=2</loc></url></urlset>");
+  assert.equal(escaped[0], "https://example.com/a?q=1&b=2");
+});
+
+test("cost calculator uses only the typed numbers", () => {
+  const estimate = estimateScrape({ pages: 120, requestsPerPage: 1, requestsPerSecond: 2, credits: 120, pricePerCredit: 0.01 });
+  assert.equal(estimate.totalRequests, 120);
+  assert.equal(estimate.seconds, 60);
+  assert.equal(estimate.cost, 1.2);
+  assert.equal(estimate.costPerPage, 0.01);
+  assert.throws(() => estimateScrape({ pages: 1, requestsPerPage: 1, requestsPerSecond: 0, credits: 1, pricePerCredit: 1 }));
+});
+
+test("every tool example returns a real result", () => {
+  for (const tool of tools) {
+    const output = runTool(tool.slug, examples[tool.slug]);
+    assert.equal(output.ok, true, `${tool.slug}: ${output.error}`);
+    assert.ok(output.text && output.text.length > 0, tool.slug);
+  }
+});
+
+test("cron explains a monday morning run in UTC", () => {
+  const explained = explainCron("0 9 * * 1", new Date("2026-12-07T08:00:00Z"), 2);
+  assert.match(explained.summary, /Monday/);
+  assert.equal(explained.next[0], "2026-12-07T09:00:00Z");
+  assert.equal(explained.next[1], "2026-12-14T09:00:00Z");
+  const every = explainCron("*/15 * * * *", new Date("2026-12-07T08:00:00Z"), 1);
+  assert.equal(every.next[0], "2026-12-07T08:15:00Z");
+  assert.throws(() => explainCron("nope"));
+  assert.throws(() => explainCron("0 0 L * *"));
+});

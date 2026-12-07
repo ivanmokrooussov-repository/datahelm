@@ -1,0 +1,147 @@
+import { requireProduct } from "./products.ts";
+
+export interface Comparison {
+  slug: string;
+  left: string;
+  right: string;
+  description: string;
+  lede: string;
+}
+
+export const comparisons: Comparison[] = [
+  {
+    slug: "apify-vs-firecrawl",
+    left: "apify",
+    right: "firecrawl",
+    description: "Apify and Firecrawl compared on the free plan, how they charge, and the pages we checked. No winner is picked.",
+    lede: "Apify is a platform for running scrapers. Firecrawl is an API that spends credits on searches and page scrapes. The table is only what their pricing pages showed.",
+  },
+  {
+    slug: "apify-vs-scrapingbee",
+    left: "apify",
+    right: "scrapingbee",
+    description: "Apify and ScrapingBee compared from their own pricing pages. Apify has a monthly free plan. ScrapingBee describes a 14-day trial.",
+    lede: "One gives a small amount of platform usage every month. The other gives trial credits for 14 days. Neither row is a recommendation.",
+  },
+  {
+    slug: "scrapingbee-vs-zenrows",
+    left: "scrapingbee",
+    right: "zenrows",
+    description: "ScrapingBee and ZenRows compared on credits, the free offer, and the official pages.",
+    lede: "Both sell a scraping API that spends credits. ZenRows describes a monthly free plan. ScrapingBee describes a 14-day trial. The table does not pick one.",
+  },
+  {
+    slug: "scraperapi-vs-crawlbase",
+    left: "scraperapi",
+    right: "crawlbase",
+    description: "ScraperAPI and Crawlbase compared from their pricing pages, including the trial wording.",
+    lede: "Both start with credits rather than a large monthly free plan. ScraperAPI's own page states two different credit amounts. Crawlbase states a starter amount that can grow if you finish setup.",
+  },
+  {
+    slug: "zyte-vs-diffbot",
+    left: "zyte",
+    right: "diffbot",
+    description: "Zyte and Diffbot compared on free access and how the pricing pages say they charge.",
+    lede: "Zyte describes a free Scrapy Cloud tier and a short API credit. Diffbot describes a monthly free credit pool across several APIs. The table is the pages, not a verdict.",
+  },
+  {
+    slug: "brightdata-vs-oxylabs",
+    left: "brightdata",
+    right: "oxylabs",
+    description: "Bright Data and Oxylabs compared on free credits, proxies, and the pages we checked.",
+    lede: "Both sell proxies and scraping APIs. Bright Data describes a monthly credit pool that does not include proxies, plus a separate proxy trial. Oxylabs describes welcome credits and paid plans.",
+  },
+  {
+    slug: "browserless-vs-firecrawl",
+    left: "browserless",
+    right: "firecrawl",
+    description: "Browserless and Firecrawl compared. One hosts a browser. The other sells scrape and search credits.",
+    lede: "These are different jobs that people mix up. Browserless gives you a browser to drive. Firecrawl takes a URL and returns the page. Use the table to see the free plan, then read the product page.",
+  },
+  {
+    slug: "octoparse-vs-parsehub",
+    left: "octoparse",
+    right: "parsehub",
+    description: "Octoparse and ParseHub compared. Both are desktop scraping apps with a free plan described in their own pages.",
+    lede: "Both are apps for building a scrape without writing the request yourself. Octoparse's pricing page rendered. ParseHub's pricing page did not, so that column leans on the help center and says so.",
+  },
+  {
+    slug: "webshare-vs-decodo",
+    left: "webshare",
+    right: "decodo",
+    description: "Webshare and Decodo compared on the free offer and the residential or datacenter prices their pages showed.",
+    lede: "Webshare describes an ongoing free proxy plan. Decodo describes a 3-day residential trial that turns into the plan you picked unless you cancel.",
+  },
+  {
+    slug: "decodo-vs-oxylabs",
+    left: "decodo",
+    right: "oxylabs",
+    description: "Decodo and Oxylabs compared on trials, residential pricing, and the official pages.",
+    lede: "Both sell residential proxies. The trial is not the same shape. Read the cancel note on Decodo before you start it.",
+  },
+  {
+    slug: "iproyal-vs-soax",
+    left: "iproyal",
+    right: "soax",
+    description: "IPRoyal and SOAX compared. One sells gigabytes that do not expire. The other says there is no free trial.",
+    lede: "IPRoyal's residential page prices traffic by the gigabyte and says it does not expire. SOAX's FAQ says there is no free trial. Sandbox is a zero subscription with no included credits.",
+  },
+  {
+    slug: "airbyte-vs-fivetran",
+    left: "airbyte",
+    right: "fivetran",
+    description: "Airbyte and Fivetran compared on the free offer and how each pricing page says you pay.",
+    lede: "Both move data into a destination. Airbyte Core is software you host. Fivetran is a managed service with a free volume cap. The table does not say which pipeline will succeed.",
+  },
+  {
+    slug: "airbyte-vs-meltano",
+    left: "airbyte",
+    right: "meltano",
+    description: "Airbyte and Meltano compared for people who want to run the pipeline on their own server.",
+    lede: "Both can run on a server you control. The licenses are not the same. Airbyte names the Elastic License 2.0. Meltano's comparison page names the MIT licence.",
+  },
+  {
+    slug: "make-vs-zapier",
+    left: "make",
+    right: "zapier",
+    description: "Make and Zapier compared on the free hosted plan and what a credit or a task means.",
+    lede: "Both are hosted no-code automations. Make's FAQ describes 1,000 credits a month on Free. Zapier's pricing page describes 100 tasks a month and two-step Zaps.",
+  },
+  {
+    slug: "n8n-vs-make",
+    left: "n8n",
+    right: "make",
+    description: "n8n and Make compared. n8n has a self-hosted edition. Make's free offer is a hosted credit plan.",
+    lede: "n8n charges by a whole workflow run and also offers a community edition you host. Make charges by credits, usually one per action, on a hosted free plan.",
+  },
+  {
+    slug: "n8n-vs-zapier",
+    left: "n8n",
+    right: "zapier",
+    description: "n8n and Zapier compared on free access, executions, and tasks.",
+    lede: "Zapier is hosted and counts tasks. n8n can be hosted by you, and its cloud product counts a full workflow run as one execution. The table is the pricing pages.",
+  },
+  {
+    slug: "pipedream-vs-zapier",
+    left: "pipedream",
+    right: "zapier",
+    description: "Pipedream and Zapier compared. Pipedream's free plan is for development. Zapier's free plan runs small Zaps.",
+    lede: "A free Pipedream workspace does not include production. Zapier's free plan does run Zaps, with 100 tasks a month and two steps. Those are different promises.",
+  },
+  {
+    slug: "dbt-vs-airbyte",
+    left: "dbt",
+    right: "airbyte",
+    description: "dbt and Airbyte compared. One transforms data already in a warehouse. The other loads data in.",
+    lede: "These tools sit next to each other in a stack and do different jobs. dbt expects the data to be in the warehouse. Airbyte is how many teams put it there. The table is not a suggestion to pick only one.",
+  },
+];
+
+const seen = new Set<string>();
+for (const pair of comparisons) {
+  if (seen.has(pair.slug)) throw new Error(`Duplicate comparison ${pair.slug}`);
+  seen.add(pair.slug);
+  if (pair.left === pair.right) throw new Error(`Comparison ${pair.slug} compares a product with itself`);
+  requireProduct(pair.left);
+  requireProduct(pair.right);
+}

@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { toolGroups, tools } from "../../lib/tools";
+---
+<Base title={`Free data tools | ${siteName}`} description={`CSV, JSON, robots.txt, sitemaps, and a scrape calculator. Every tool runs in your browser. Nothing is uploaded.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Tools</span></nav>
+  <h1>Tools</h1>
+  <p class="lede">Each tool runs in your browser. The text you paste is not sent to {siteName}, because this site has no server that receives it.</p>
+  {toolGroups.map((group) => (
+    <section class="block">
+      <h2>{group}</h2>
+      <ul class="cat-grid">
+        {tools.filter((tool) => tool.group === group).map((tool) => (
+          <li><a href={`/tools/${tool.slug}/`}><strong>{tool.name}</strong><span>{tool.summary}</span><em>Open →</em></a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

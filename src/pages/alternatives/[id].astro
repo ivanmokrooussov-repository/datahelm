@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import { siteName } from "../../config";
+import { primaryCategory, productsInCategory, sortedProducts } from "../../lib/products";
+export function getStaticPaths() {
+  return sortedProducts.map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+const { product } = Astro.props;
+const category = primaryCategory(product);
+const others = productsInCategory(category).filter((item) => item.id !== product.id);
+---
+<Base title={`Alternatives to ${product.name} | ${siteName}`} description={`Other ${category.toLowerCase()} products in the DataHelm directory, in alphabetical order. Not a ranking.`}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/services/${product.id}/`}>{product.name}</a> / <span>Alternatives</span></nav>
+  <h1>Alternatives to {product.name}</h1>
+  <p class="lede">These are the other products filed under {category}. The order is alphabetical. It is not a claim that they do the same job equally well.</p>
+  <p><a href={`/services/${product.id}/`}>Back to {product.name}</a></p>
+  <ProductTable list={others} />
+</Base>

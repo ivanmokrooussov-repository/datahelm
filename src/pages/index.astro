@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteName, siteUrl, sites, tagline } from "../config";
+import { categories } from "../lib/categories";
+import { collections } from "../lib/collections";
+import { guides } from "../lib/guides";
+import { productsInCategory, sortedProducts } from "../lib/products";
+import { tools } from "../lib/tools";
+const free = sortedProducts.filter((product) => product.free_tier === "yes").length;
+const featured = ["csv-to-json", "csv-cleaner", "robots-tester", "scrape-calculator"].map((slug) => tools.find((tool) => tool.slug === slug)!);
+const featuredGuides = ["is-web-scraping-legal", "scrape-responsibly", "clean-a-messy-csv", "getting-started-with-no-code"].map((slug) => guides.find((guide) => guide.slug === slug)!);
+---
+<Base
+  title={`${siteName}: free data tools and scraping guides`}
+  description={`${tagline}. Convert and clean files in the browser. The directory copies free-plan facts from each vendor's own page.`}
+  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: siteName, url: siteUrl, description: tagline }}
+>
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Free, on this device</p>
+      <h1>Data tools that run in the browser, and straight answers about scraping.</h1>
+      <p class="lede">{tagline}. {tools.length} tools, no account, and the file you paste is not uploaded. {sortedProducts.length} scraping, proxy, and pipeline products, listed from their own pages, in alphabetical order.</p>
+      <div class="cta-row">
+        <a class="btn" href="/tools/csv-to-json/">Convert a CSV</a>
+        <a class="btn ghost" href="/directory/">Browse the directory</a>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span>on this device</span></div>
+      <pre><span class="ok">●</span>  csv → json
+<span class="ok">●</span>  quotes and duplicate rows
+<span class="ok">●</span>  robots.txt, pasted in
+<span class="dim">●</span>  no account, no upload</pre>
+    </div>
+  </section>
+  <ul class="stats">
+    <li><b>{tools.length}</b> browser tools</li>
+    <li><b>{sortedProducts.length}</b> products listed</li>
+    <li><b>{free}</b> with a free plan</li>
+    <li><b>0</b> paid placements</li>
+  </ul>
+  <section class="block">
+    <h2>Start with a tool</h2>
+    <p class="lede">These run on this page. Closing the tab drops what you pasted.</p>
+    <ul class="cat-grid">
+      {featured.map((tool) => (
+        <li><a href={`/tools/${tool.slug}/`}><strong>{tool.name}</strong><span>{tool.summary}</span><em>Open the tool →</em></a></li>
+      ))}
+    </ul>
+    <p><a href="/tools/">All {tools.length} tools →</a></p>
+  </section>
+  <section class="block">
+    <h2>Browse by job</h2>
+    <ul class="cat-grid">
+      {categories.map((category) => (
+        <li><a href={`/categories/${category.slug}/`}><span class="glyph">{category.icon}</span><strong>{category.name}</strong><span>{category.summary}</span><em>{productsInCategory(category.name).length} products →</em></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Best for a specific job</h2>
+    <p class="small">“Best for” means the vendor’s own page matches the rule on that collection. It is not a score.</p>
+    <ul class="guide-list">
+      {collections.map((collection) => (
+        <li><a href={`/collections/${collection.slug}/`}><strong>{collection.name}</strong><span>{collection.rule}</span></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="block">
+    <h2>Guides</h2>
+    <ul class="guide-list">
+      {featuredGuides.map((guide) => (
+        <li><a href={`/guides/${guide.slug}/`}><strong>{guide.h1}</strong><span>{guide.description}</span></a></li>
+      ))}
+    </ul>
+    <p><a href="/guides/">All {guides.length} guides →</a></p>
+  </section>
+  <section class="block note">
+    <h2>How the directory stays honest</h2>
+    <p>A fact is copied only when it was on the vendor’s page on the date shown. If the page did not say, the row says unknown. There are no star ratings. Order is alphabetical. <a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a> is the broader software directory. This site is the tools and the practical notes. <a href="/methodology/">Read the methodology</a>.</p>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import { affiliateDisclosure, siteName } from "../../config";
+import { collectionProducts, collections } from "../../lib/collections";
+import { anyAffiliate } from "../../lib/links";
+export function getStaticPaths() {
+  return collections.map((collection) => ({ params: { slug: collection.slug }, props: { collection } }));
+}
+const { collection } = Astro.props;
+const list = collectionProducts(collection);
+---
+<Base title={collection.title} description={collection.description}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/collections/">Collections</a> / <span>{collection.name}</span></nav>
+  <h1>{collection.name.replace(" | " + siteName, "")}</h1>
+  <p class="lede">{collection.lede}</p>
+  <p><strong>Rule.</strong> {collection.rule}</p>
+  {anyAffiliate(list) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <ProductTable list={list} />
+  <p class="small">Alphabetical. Open a name for the sources. This is not a ranking.</p>
+</Base>

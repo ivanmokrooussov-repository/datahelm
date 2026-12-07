@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductTable from "../../components/ProductTable.astro";
+import { affiliateDisclosure, siteUrl } from "../../config";
+import { guideProducts, guides } from "../../lib/guides";
+import { anyAffiliate } from "../../lib/links";
+import { longDate } from "../../lib/format";
+import { toolBySlug } from "../../lib/tools";
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const list = guideProducts(guide);
+const linkedTools = (guide.toolSlugs ?? []).map((slug) => toolBySlug.get(slug)!);
+const dates = [...new Set(list.map((product) => product.date_verified))].sort();
+const related = guide.related.map((slug) => guides.find((item) => item.slug === slug)!);
+---
+<Base
+  title={guide.title}
+  description={guide.description}
+  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: guide.h1, description: guide.description, dateModified: dates.at(-1) ?? "2026-12-07", mainEntityOfPage: new URL(`/guides/${guide.slug}/`, siteUrl).href }}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>{guide.h1}</span></nav>
+  <article>
+    <h1>{guide.h1}</h1>
+    <p class="lede">{guide.lede}</p>
+    {guide.links && guide.links.length > 0 && (
+      <ul class="chips">{guide.links.map((item) => <li><a href={item.href} rel={item.href.startsWith("http") ? "noopener" : undefined} target={item.href.startsWith("http") ? "_blank" : undefined}>{item.label}</a></li>)}</ul>
+    )}
+    <aside class="toc"><strong>On this page</strong>
+      <ol>
+        {guide.sections.map((section, index) => <li><a href={`#s${index}`}>{section.h}</a></li>)}
+        {(linkedTools.length > 0 || list.length > 0) && <li><a href="#listed">On this site</a></li>}
+      </ol>
+    </aside>
+    {guide.sections.map((section, index) => (
+      <section id={`s${index}`}>
+        <h2>{section.h}</h2>
+        {section.p?.map((paragraph) => <p>{paragraph}</p>)}
+        {section.ul && <ul>{section.ul.map((item) => <li>{item}</li>)}</ul>}
+        {section.ol && <ol>{section.ol.map((item) => <li>{item}</li>)}</ol>}
+      </section>
+    ))}
+    {(linkedTools.length > 0 || list.length > 0) && (
+      <section id="listed">
+        <h2>On this site</h2>
+        {linkedTools.length > 0 && (
+          <ul class="guide-list">{linkedTools.map((tool) => <li><a href={`/tools/${tool.slug}/`}><strong>{tool.name}</strong><span>{tool.summary}</span></a></li>)}</ul>
+        )}
+        {list.length > 0 && (
+          <>
+            {anyAffiliate(list) && <p class="aff-note">{affiliateDisclosure}</p>}
+            <p class="small">Alphabetical. Checked {dates.map(longDate).join(", ")} against each vendor's own pages.</p>
+            <ProductTable list={list} />
+          </>
+        )}
+      </section>
+    )}
+    <h2>Related guides</h2>
+    <ul class="links">{related.map((item) => <li><a href={`/guides/${item.slug}/`}>{item.h1}</a></li>)}</ul>
+    <p class="small">This is general information, not professional advice. Check the provider’s own documentation before you rely on a limit or a price.</p>
+  </article>
+</Base>
