@@ -12,8 +12,8 @@ export const tagline = "Free browser tools for data, plus plain-language guides 
 export const siteUrl = "https://datahelm.pages.dev";
 
 /** Share image. The layout is the only place that prints this path. */
-export const ogImagePath = "/og-datahelm.png";
-export const ogImageAlt = "DataHelm. A teal nebula on a black background, beside the word DataHelm.";
+export const ogImagePath = "/og-datahelm-asteroids-v1.png";
+export const ogImageAlt = "DataHelm. An asteroid belt in dark space with pink and blue stars, beside the word DataHelm.";
 
 export const contactUrl = "https://mokrooussov.gumroad.com";
 
