@@ -29,7 +29,7 @@ To add a product, copy a block, give it a new `id` (lowercase letters, numbers, 
 
 ## Add an affiliate URL
 
-Once a program approves you, the tracking URL goes only in `affiliateLinks`. This build has no entries. Do not copy a tracking URL into any other file.
+Once a program approves you, the tracking URL goes only in `affiliateLinks`. This build has entries for ScraperAPI and Webshare. Do not copy a tracking URL into any other file.
 
 1. Open `src/config.ts`.
 2. Under `affiliateLinks`, add a line with the product id and your tracking URL:
