@@ -35,7 +35,10 @@ export const sites = {
  * Do not put a tracking URL in the data file, and do not add query parameters
  * beyond what the program gave you.
  */
-export const affiliateLinks: Record<string, string> = {};
+export const affiliateLinks: Record<string, string> = {
+  scraperapi: "https://www.scraperapi.com/?fp_ref=ivan-1ab9d0",
+  webshare: "https://www.webshare.io/?referral_code=th4e8u14qvpk",
+};
 
 export const affiliateDisclosure =
   "Some links may be affiliate links. If you buy through one, DataHelm may earn a commission at no extra cost to you. It never changes the alphabetical order or the facts on the page.";

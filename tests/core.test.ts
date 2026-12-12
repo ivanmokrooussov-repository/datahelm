@@ -13,7 +13,7 @@ import { testRobots } from "../src/lib/robots.ts";
 import { buildSitemap, extractSitemapUrls } from "../src/lib/sitemap.ts";
 import { transformLines } from "../src/lib/text.ts";
 import { cleanUrlList } from "../src/lib/urls.ts";
-import { visitLink } from "../src/lib/links.ts";
+import { relFor, visitLink } from "../src/lib/links.ts";
 import { sortedProducts } from "../src/lib/products.ts";
 import { tools } from "../src/lib/tools.ts";
 import { comparisons } from "../src/lib/comparisons.ts";
@@ -22,13 +22,25 @@ import { guides } from "../src/lib/guides.ts";
 import { examples } from "../src/lib/forms.ts";
 import { runTool } from "../src/scripts/run.ts";
 
-test("affiliate map is empty and visit links stay official", () => {
-  assert.deepEqual(affiliateLinks, {});
+test("only the approved affiliate links replace official visit urls", () => {
+  assert.deepEqual(affiliateLinks, {
+    scraperapi: "https://www.scraperapi.com/?fp_ref=ivan-1ab9d0",
+    webshare: "https://www.webshare.io/?referral_code=th4e8u14qvpk",
+  });
   for (const product of sortedProducts) {
     const link = visitLink(product);
-    assert.equal(link.affiliate, false);
-    assert.equal(link.href, product.official_url);
     assert.equal(new URL(product.official_url).search, "");
+    const tracking = affiliateLinks[product.id];
+    if (tracking) {
+      assert.equal(link.affiliate, true);
+      assert.equal(link.href, tracking);
+      assert.equal(new URL(link.href).hostname, new URL(product.official_url).hostname);
+      assert.equal(relFor(link.affiliate), "sponsored noopener");
+    } else {
+      assert.equal(link.affiliate, false);
+      assert.equal(link.href, product.official_url);
+      assert.equal(relFor(link.affiliate), "noopener");
+    }
   }
 });
 
