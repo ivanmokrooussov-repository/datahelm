@@ -38,6 +38,8 @@ export const sites = {
 export const affiliateLinks: Record<string, string> = {
   scraperapi: "https://www.scraperapi.com/?fp_ref=ivan-1ab9d0",
   webshare: "https://www.webshare.io/?referral_code=th4e8u14qvpk",
+  zyte: "https://refer.zyte.com/-CS/7hDtzH",
+  firecrawl: "https://firecrawl.link/ivan-mokrooussov",
 };
 
 export const affiliateDisclosure =
