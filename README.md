@@ -1,6 +1,6 @@
 # DataHelm
 
-DataHelm is a static website: free tools for CSV, JSON, and the small jobs around a scrape, plus a directory of scraping, proxy, and data-pipeline products. After you build it, the site is a folder of plain files. There is no server to run, no accounts, and no tracking script.
+DataHelm is a static website: free tools for CSV, JSON, and the small jobs around a scrape, plus a directory of scraping, proxy, and data-pipeline products. After you build it, the site is a folder of plain files. There is no server to run and no accounts. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
 The tools run in the browser. Nothing you paste is uploaded. If a tool cannot read the text, it says so. It does not invent a result.
 
@@ -86,7 +86,7 @@ Do not connect this repository to Git. When you are ready to publish, deploy by 
 3. In the Cloudflare dashboard, create or open a Pages project (the intended name is `datahelm`).
 4. Upload the **contents** of the `dist` folder (Direct Upload).
 5. Leave environment variables empty. The site does not use any.
-6. Do not turn on Cloudflare Web Analytics, and do not paste a tracking snippet. The site has no tracking scripts and no cookies.
+6. Cloudflare Web Analytics is already included from `src/layouts/Base.astro`. It sets no cookies and does not track visitors across sites. Do not add a second analytics snippet.
 
 There is no build command and no output-directory setting on Cloudflare’s side when you use Direct Upload. The output directory on your computer is `dist`.
 
