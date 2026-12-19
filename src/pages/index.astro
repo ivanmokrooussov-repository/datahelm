@@ -1,19 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
+import BrandBlock from "../components/BrandBlock.astro";
 import { siteName, siteUrl, sites, tagline } from "../config";
+import { brandDescription, brandJsonLd } from "../lib/brand";
 import { categories } from "../lib/categories";
 import { collections } from "../lib/collections";
 import { guides } from "../lib/guides";
 import { productsInCategory, sortedProducts } from "../lib/products";
+import { roundups } from "../lib/roundups";
 import { tools } from "../lib/tools";
 const free = sortedProducts.filter((product) => product.free_tier === "yes").length;
 const featured = ["csv-to-json", "csv-cleaner", "robots-tester", "scrape-calculator"].map((slug) => tools.find((tool) => tool.slug === slug)!);
 const featuredGuides = ["is-web-scraping-legal", "scrape-responsibly", "clean-a-messy-csv", "getting-started-with-no-code"].map((slug) => guides.find((guide) => guide.slug === slug)!);
 ---
 <Base
-  title={`${siteName}: free data tools and scraping guides`}
-  description={`${tagline}. Convert and clean files in the browser. The directory copies free-plan facts from each vendor's own page.`}
-  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: siteName, url: siteUrl, description: tagline }}
+  title={`${siteName} – free data tools (${new URL(siteUrl).host})`}
+  description={brandDescription()}
+  jsonLd={brandJsonLd()}
 >
   <section class="hero">
     <div>
@@ -33,6 +36,7 @@ const featuredGuides = ["is-web-scraping-legal", "scrape-responsibly", "clean-a-
 <span class="dim">●</span>  no account, no upload</pre>
     </div>
   </section>
+  <BrandBlock />
   <ul class="stats">
     <li><b>{tools.length}</b> browser tools</li>
     <li><b>{sortedProducts.length}</b> products listed</li>
@@ -74,6 +78,18 @@ const featuredGuides = ["is-web-scraping-legal", "scrape-responsibly", "clean-a-
       ))}
     </ul>
     <p><a href="/guides/">All {guides.length} guides →</a></p>
+  </section>
+  <section class="block">
+    <h2>Comparisons with a verdict</h2>
+    <p class="small">Each page states a reading at the top and dates the table Checked December 2026. It is not a paid ranking.</p>
+    <ul class="guide-list">
+      {roundups.map((roundup) => (
+        <li><a href={`/roundups/${roundup.slug}/`}><strong>{roundup.h1}</strong><span>{roundup.description}</span></a></li>
+      ))}
+      <li><a href="/compare/scraperapi-vs-brightdata/"><strong>ScraperAPI vs Bright Data</strong><span>Monthly API credits beside a scraping API whose free offer is a trial, from their own pages.</span></a></li>
+      <li><a href="/compare/scraperapi-vs-zenrows/"><strong>ScraperAPI vs ZenRows</strong><span>A renewing free credit plan beside a trial whose page states two different amounts.</span></a></li>
+    </ul>
+    <p><a href="/compare/">All comparisons →</a></p>
   </section>
   <section class="block note">
     <h2>How the directory stays honest</h2>

@@ -16,7 +16,11 @@ import { cleanUrlList } from "../src/lib/urls.ts";
 import { relFor, visitLink } from "../src/lib/links.ts";
 import { sortedProducts } from "../src/lib/products.ts";
 import { tools } from "../src/lib/tools.ts";
-import { comparisons } from "../src/lib/comparisons.ts";
+import { comparisonCheckedLabel, comparisons } from "../src/lib/comparisons.ts";
+import { brandAlternateName, brandJsonLd, brandSameAs, siteCounts } from "../src/lib/brand.ts";
+import { sites } from "../src/config.ts";
+import { roundupCheckedLabel, roundups } from "../src/lib/roundups.ts";
+import { requireToolPage, toolJsonLd, toolPages } from "../src/lib/tool-answers.ts";
 import { collections } from "../src/lib/collections.ts";
 import { guides } from "../src/lib/guides.ts";
 import { examples } from "../src/lib/forms.ts";
@@ -184,6 +188,66 @@ test("every tool example returns a real result", () => {
     assert.equal(output.ok, true, `${tool.slug}: ${output.error}`);
     assert.ok(output.text && output.text.length > 0, tool.slug);
   }
+});
+
+test("brand identity distinguishes this site and only reuses the existing X profile", () => {
+  const description = brandJsonLd()[0].description as string;
+  assert.match(description, /^DataHelm is a free website that runs \d+ data tools/);
+  assert.match(description, /datahelm\.dev/);
+  assert.match(description, /datahelmtech\.com/);
+  assert.match(description, /Helm Hub family/);
+  const counts = siteCounts();
+  assert.equal(counts.tools, 17);
+  assert.equal(counts.products, sortedProducts.length);
+  assert.ok(counts.products >= 20);
+  assert.equal(sortedProducts.some((product) => product.id === "netnut"), false);
+  for (const product of sortedProducts) {
+    assert.equal(product.official_url.includes("netnut"), false);
+    assert.equal(product.source_urls.some((url) => url.includes("netnut")), false);
+    assert.match(product.date_verified, /^2026-12-/);
+  }
+  const blocks = brandJsonLd();
+  assert.equal(JSON.parse(JSON.stringify(blocks)).length, 2);
+  for (const block of blocks) {
+    assert.deepEqual(block.alternateName, [...brandAlternateName]);
+    assert.deepEqual(block.sameAs, [...brandSameAs]);
+    assert.deepEqual(block.sameAs, [sites.x]);
+  }
+  assert.equal(blocks[0]["@type"], "Organization");
+  assert.equal(blocks[1]["@type"], "WebSite");
+});
+
+test("tool answer pages and roundups are quotable and their JSON-LD parses", () => {
+  assert.equal(toolPages.length, tools.length);
+  for (const tool of tools) {
+    const page = requireToolPage(tool.slug);
+    assert.match(page.answer, /browser/i);
+    assert.match(page.answer, /uploaded/);
+    const blocks = toolJsonLd(tool, page);
+    const parsed = JSON.parse(JSON.stringify(blocks)) as { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[]; description?: string }[];
+    assert.equal(parsed[0]["@type"], "WebApplication");
+    assert.equal(parsed[0].description, page.answer);
+    assert.equal(parsed[1]["@type"], "FAQPage");
+    assert.equal(parsed[1].mainEntity?.length, page.faqs.length);
+    parsed[1].mainEntity?.forEach((entity, index) => {
+      assert.equal(entity.name, page.faqs[index].question);
+      assert.equal(entity.acceptedAnswer.text, page.faqs[index].answer);
+    });
+  }
+  assert.equal(roundupCheckedLabel, "Checked December 2026");
+  assert.equal(comparisonCheckedLabel, roundupCheckedLabel);
+  assert.ok(roundups.length >= 2);
+  for (const roundup of roundups) {
+    assert.ok(roundup.verdict.length > 40);
+    assert.equal(roundup.checkedLabel, "Checked December 2026");
+    assert.ok(roundup.rows.some((row) => row.href.startsWith("/tools/")));
+  }
+  const slugs = comparisons.map((pair) => pair.slug);
+  assert.ok(slugs.includes("scraperapi-vs-brightdata"));
+  assert.ok(slugs.includes("scraperapi-vs-zenrows"));
+  const fresh = comparisons.find((pair) => pair.slug === "scraperapi-vs-brightdata");
+  assert.match(fresh?.verdict ?? "", /5,000/);
+  assert.match(fresh?.verdict ?? "", /not a ranking|does not treat/);
 });
 
 test("cron explains a monday morning run in UTC", () => {

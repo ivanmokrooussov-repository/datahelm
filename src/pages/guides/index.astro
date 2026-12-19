@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { guides } from "../../lib/guides";
+import { roundups } from "../../lib/roundups";
 ---
 <Base title={`Guides | ${siteName}`} description="Plain-language guides to scraping, proxies, CSV files, and no-code automation. General information, not legal advice.">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Guides</span></nav>
@@ -10,6 +11,13 @@ import { guides } from "../../lib/guides";
   <ul class="guide-list">
     {guides.map((guide) => (
       <li><a href={`/guides/${guide.slug}/`}><strong>{guide.h1}</strong><span>{guide.description}</span></a></li>
+    ))}
+  </ul>
+  <h2>Roundups</h2>
+  <p>Best-free and alternatives pages, each with a verdict and a table dated Checked December 2026.</p>
+  <ul class="guide-list">
+    {roundups.map((roundup) => (
+      <li><a href={`/roundups/${roundup.slug}/`}><strong>{roundup.h1}</strong><span>{roundup.description}</span></a></li>
     ))}
   </ul>
 </Base>

@@ -1,37 +1,81 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ToolForm from "../../components/ToolForm.astro";
-import { siteName, siteUrl } from "../../config";
+import { siteName } from "../../config";
+import { examples } from "../../lib/forms";
+import { explainCron } from "../../lib/cron";
+import { requireToolPage, toolJsonLd } from "../../lib/tool-answers";
 import { tools } from "../../lib/tools";
+import { runTool } from "../../scripts/run";
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
 }
 const { tool } = Astro.props;
+const page = requireToolPage(tool.slug);
+const sample = examples[tool.slug];
+const sampleRows = Object.entries(sample).filter(([, value]) => value);
+const longFields = sampleRows.filter(([, value]) => value.includes("\n") || value.length > 48);
+const shortFields = sampleRows.filter(([, value]) => !value.includes("\n") && value.length <= 48);
+const worked = tool.slug === "cron-explainer"
+  ? {
+      ok: true as const,
+      text: (() => {
+        const explained = explainCron(sample.expression, new Date("2026-12-07T08:00:00Z"), 2);
+        const runs = explained.next.map((stamp) => stamp.replace("T", " ").replace("Z", " UTC")).join("\n");
+        return `${explained.summary}\n\nNext runs, counted from 7 December 2026 at 08:00 UTC:\n${runs}`;
+      })(),
+      notes: [] as string[],
+    }
+  : runTool(tool.slug, sample);
 const others = tools.filter((item) => item.group === tool.group && item.slug !== tool.slug);
 ---
 <Base
   title={`${tool.name} | ${siteName}`}
-  description={tool.description}
+  description={page.answer}
   wide
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: tool.name,
-    description: tool.description,
-    url: new URL(`/tools/${tool.slug}/`, siteUrl).href,
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    isAccessibleForFree: true,
-  }}
+  jsonLd={toolJsonLd(tool, page)}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / <span>{tool.name}</span></nav>
   <h1>{tool.name}</h1>
   <p class="lede">{tool.description}</p>
+  <p class="answer">{page.answer}</p>
   <ToolForm tool={tool} />
+  <h2>Worked example</h2>
+  <p>{page.exampleNote}</p>
+  {shortFields.length > 0 && <p class="small">{shortFields.map(([name, value]) => `${name}: ${value}`).join(" · ")}</p>}
+  {longFields.map(([name, value]) => (
+    <div>
+      <p class="small">{name}</p>
+      <pre class="record">{value}</pre>
+    </div>
+  ))}
+  {worked.ok ? (
+    <>
+      <p class="small">Result</p>
+      <pre class="record">{worked.text}</pre>
+      {worked.notes && worked.notes.length > 0 && <ul class="tool-notes">{worked.notes.map((note) => <li>{note}</li>)}</ul>}
+    </>
+  ) : <p class="err">{worked.error}</p>}
+  <p class="small">This is the same sample as <strong>Try an example</strong> on the form. Press that button to run it again.</p>
+  <h2>Questions</h2>
+  <dl class="faq">
+    {page.faqs.map((faq) => (
+      <>
+        <dt>{faq.question}</dt>
+        <dd>{faq.answer}</dd>
+      </>
+    ))}
+  </dl>
+  {page.more && page.more.length > 0 && (
+    <>
+      <h2>Related reading</h2>
+      <ul class="links">{page.more.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </>
+  )}
   {others.length > 0 && (
     <>
-      <h2>More {tool.group.toLowerCase()} tools</h2>
+      <h2>Related tools</h2>
+      <p class="small">More {tool.group.toLowerCase()} tools. Each one runs in the browser.</p>
       <ul class="chips">{others.map((item) => <li><a href={`/tools/${item.slug}/`}>{item.name}</a></li>)}</ul>
     </>
   )}

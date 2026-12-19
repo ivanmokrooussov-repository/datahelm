@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { roundups } from "../../lib/roundups";
+export function getStaticPaths() {
+  return roundups.map((roundup) => ({ params: { slug: roundup.slug }, props: { roundup } }));
+}
+const { roundup } = Astro.props;
+const external = (href: string) => href.startsWith("http");
+---
+<Base title={roundup.title} description={roundup.description} wide>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/roundups/">Roundups</a> / <span>{roundup.h1}</span></nav>
+  <h1>{roundup.h1}</h1>
+  <p class="verdict"><strong>Verdict.</strong> {roundup.verdict}</p>
+  <p class="lede">{roundup.lede}</p>
+  <div class="table-scroll">
+    <table class="tools">
+      <caption>{roundup.checkedLabel}</caption>
+      <thead>
+        <tr>{roundup.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+      </thead>
+      <tbody>
+        {roundup.rows.map((row) => (
+          <tr>
+            <th scope="row"><a href={row.href} rel={external(row.href) ? "noopener" : undefined} target={external(row.href) ? "_blank" : undefined}>{row.name}</a></th>
+            {row.cells.map((cell) => <td>{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {roundup.notes.map((note) => <p>{note}</p>)}
+  <h2>Related</h2>
+  <ul class="links">{roundup.related.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+  <p class="small">{siteName} did not test which formatter is faster. The table is the pages, plus what this site’s own tool does.</p>
+</Base>

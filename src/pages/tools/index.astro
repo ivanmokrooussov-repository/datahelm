@@ -1,9 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { siteName } from "../../config";
+import { siteName, siteUrl } from "../../config";
 import { toolGroups, tools } from "../../lib/tools";
 ---
-<Base title={`Free data tools | ${siteName}`} description={`CSV, JSON, robots.txt, sitemaps, and a scrape calculator. Every tool runs in your browser. Nothing is uploaded.`}>
+<Base title={`Free data tools | ${siteName} (${new URL(siteUrl).host})`} description={`CSV, JSON, robots.txt, sitemaps, and a scrape calculator. Every tool runs in your browser. Nothing is uploaded. This is the free tool site at ${new URL(siteUrl).host}, not another company named DataHelm.`}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Tools</span></nav>
   <h1>Tools</h1>
   <p class="lede">Each tool runs in your browser. The text you paste is not sent to {siteName}, because this site has no server that receives it.</p>

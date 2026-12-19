@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteName } from "../../config";
+import { roundups } from "../../lib/roundups";
+---
+<Base title={`Roundups | ${siteName}`} description="Best-free and alternatives pages for data tools, each with a verdict and a comparison table. Checked December 2026.">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Roundups</span></nav>
+  <h1>Roundups</h1>
+  <p class="lede">Each page opens with a verdict and a table dated Checked December 2026. Facts about other people’s tools are copied only from pages this site opened.</p>
+  <ul class="guide-list">
+    {roundups.map((roundup) => (
+      <li><a href={`/roundups/${roundup.slug}/`}><strong>{roundup.h1}</strong><span>{roundup.description}</span></a></li>
+    ))}
+  </ul>
+  <p><a href="/compare/">Scraping and pipeline comparisons</a> use the same shape: a verdict, then the vendors’ own facts.</p>
+</Base>
