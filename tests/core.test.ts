@@ -22,10 +22,23 @@ import { guides } from "../src/lib/guides.ts";
 import { examples } from "../src/lib/forms.ts";
 import { runTool } from "../src/scripts/run.ts";
 
+/** Official host, a subdomain of that host, or the program short host recorded below. */
+function trackingHostBelongsToVendor(productId: string, trackingHref: string, officialHref: string): boolean {
+  const trackingHost = new URL(trackingHref).hostname;
+  const officialHost = new URL(officialHref).hostname;
+  if (trackingHost === officialHost) return true;
+  const vendorDomain = officialHost.replace(/^www\./, "");
+  if (trackingHost === vendorDomain || trackingHost.endsWith(`.${vendorDomain}`)) return true;
+  const shortHosts: Record<string, string> = { firecrawl: "firecrawl.link" };
+  return shortHosts[productId] === trackingHost;
+}
+
 test("only the approved affiliate links replace official visit urls", () => {
   assert.deepEqual(affiliateLinks, {
     scraperapi: "https://www.scraperapi.com/?fp_ref=ivan-1ab9d0",
     webshare: "https://www.webshare.io/?referral_code=th4e8u14qvpk",
+    zyte: "https://refer.zyte.com/-CS/7hDtzH",
+    firecrawl: "https://firecrawl.link/ivan-mokrooussov",
   });
   for (const product of sortedProducts) {
     const link = visitLink(product);
@@ -34,7 +47,8 @@ test("only the approved affiliate links replace official visit urls", () => {
     if (tracking) {
       assert.equal(link.affiliate, true);
       assert.equal(link.href, tracking);
-      assert.equal(new URL(link.href).hostname, new URL(product.official_url).hostname);
+      assert.equal(new URL(link.href).protocol, "https:");
+      assert.equal(trackingHostBelongsToVendor(product.id, link.href, product.official_url), true);
       assert.equal(relFor(link.affiliate), "sponsored noopener");
     } else {
       assert.equal(link.affiliate, false);
