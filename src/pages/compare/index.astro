@@ -7,7 +7,8 @@ import { requireProduct } from "../../lib/products";
 <Base title={`Compare | ${siteName}`} description="Side-by-side pages for scraping, proxy, and pipeline products. Each table is the vendors' own pages. No winner is picked.">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare</span></nav>
   <h1>Compare</h1>
-  <p class="lede">Each page puts two vendors' own facts in one table. It does not pick a winner.</p>
+  <p class="lede">Each page opens with a short verdict, then puts two vendors' own facts in one table dated Checked December 2026. It does not pick a winner.</p>
+  <p>For formatters rather than vendors, see the <a href="/roundups/">roundups</a>.</p>
   <ul class="guide-list">
     {comparisons.map((pair) => {
       const left = requireProduct(pair.left);

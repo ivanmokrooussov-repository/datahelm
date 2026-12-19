@@ -6,7 +6,12 @@ export interface Comparison {
   right: string;
   description: string;
   lede: string;
+  /** A short reading of the two pages. Omit it and the page uses the lede. */
+  verdict?: string;
 }
+
+/** Shown on every comparison table. The underlying readings are dated 7 December 2026. */
+export const comparisonCheckedLabel = "Checked December 2026";
 
 export const comparisons: Comparison[] = [
   {
@@ -134,6 +139,22 @@ export const comparisons: Comparison[] = [
     right: "airbyte",
     description: "dbt and Airbyte compared. One transforms data already in a warehouse. The other loads data in.",
     lede: "These tools sit next to each other in a stack and do different jobs. dbt expects the data to be in the warehouse. Airbyte is how many teams put it there. The table is not a suggestion to pick only one.",
+  },
+  {
+    slug: "scraperapi-vs-brightdata",
+    left: "scraperapi",
+    right: "brightdata",
+    description: "ScraperAPI and Bright Data compared on free credits and how each official page says you pay. Checked December 2026.",
+    lede: "ScraperAPI sells a scraping API billed in credits. Bright Data sells proxies and several scraping APIs, and its free-tier page separates monthly API credits from a short proxy trial.",
+    verdict: "Read Bright Data’s column when you need the monthly credit pool its free-tier page describes for Web Unlocker, SERP, Web Scraper, Scraper Studio, and Browser API: 5,000 credits, renewing on the first of the month, with proxies excluded. Read ScraperAPI’s column when you want one scraping API sold as monthly credit plans. ScraperAPI’s pricing page states both a 7-day trial of 5,000 credits and an FAQ figure of 1,000 credits, so this table does not treat either as a renewing free plan. Neither column is a ranking.",
+  },
+  {
+    slug: "scraperapi-vs-zenrows",
+    left: "scraperapi",
+    right: "zenrows",
+    description: "ScraperAPI and ZenRows compared on free credits, what a credit buys, and the pricing pages. Checked December 2026.",
+    lede: "Both sell a scraping API that spends credits, and both say harder pages cost more than one credit. The free offer is not the same shape.",
+    verdict: "ZenRows’ pricing page describes a free plan of 5,000 credits a month, with no card, a monthly refresh, and no rollover. ScraperAPI’s pricing page states a 7-day trial of 5,000 credits and, in the FAQ, 1,000 credits with at most 5 concurrent connections, so this table does not call either ScraperAPI figure a monthly free plan. This is not a ranking.",
   },
 ];
 

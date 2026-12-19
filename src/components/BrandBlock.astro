@@ -1,0 +1,9 @@
+---
+import { sites } from "../config";
+import { brandLookalikes, brandSentence } from "../lib/brand";
+---
+<section class="brand-block" id="what-datahelm-is">
+  <h2>What DataHelm is</h2>
+  <p>{brandSentence()}</p>
+  <p>This site is datahelm.pages.dev, and it is part of the <a href={sites.helmHub} rel="noopener" target="_blank">Helm Hub</a> family. Helm Hub is the front door for these sites. {brandLookalikes}</p>
+</section>

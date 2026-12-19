@@ -4,12 +4,13 @@ import { categoryByName } from "../lib/categories";
 import { FREE_LABEL, longDate } from "../lib/format";
 import { primaryCategory } from "../lib/products";
 import type { Product } from "../lib/types";
-interface Props { list: Product[] }
-const { list } = Astro.props;
+interface Props { list: Product[]; caption?: string }
+const { list, caption } = Astro.props;
 ---
 <div class="table-scroll">
-  <table class="tools">
-    <thead>
+    <table class="tools">
+      {caption && <caption>{caption}</caption>}
+      <thead>
       <tr><th>Name</th><th>Category</th><th>Free?</th><th>Checked</th><th></th></tr>
     </thead>
     <tbody>

@@ -15,5 +15,6 @@ const count = productsInCategory(category.name).length;
   <h1>{category.name}</h1>
   <p class="lede">{category.summary} {count} products. The list below is filtered to this category. You can search inside it.</p>
   {category.slug === "scraping" && <p><a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a> also mentions some of these products in its AI software directory. The facts on this page are checked separately.</p>}
+  {category.slug === "proxy" && <p class="note-net"><strong>NetNut is not listed.</strong> On 19 December 2026, netnut.io answered with a page titled “Seized by the Federal Bureau of Investigation”. The old listing and every link to that domain were removed. This note records the check. It is not a legal finding, and this page does not link to the seized domain or to any replacement address.</p>}
   <Directory initialCategory={category.name} />
 </Base>
