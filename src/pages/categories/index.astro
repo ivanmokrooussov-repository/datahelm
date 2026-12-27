@@ -3,8 +3,16 @@ import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { categories } from "../../lib/categories";
 import { productsInCategory } from "../../lib/products";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 ---
-<Base title={`Categories | ${siteName}`} description="Scraping, proxy, and data pipeline categories in the DataHelm directory.">
+<Base
+  title={`Categories | ${siteName}`}
+  description="Scraping, proxy, and data pipeline categories in the DataHelm directory."
+  jsonLd={[
+    collectionPageJsonLd({ name: "Categories", description: "Directory categories.", path: "/categories/" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Categories", path: "/categories/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Categories</span></nav>
   <h1>Categories</h1>
   <ul class="cat-grid">

@@ -103,6 +103,7 @@ button.btn:disabled { opacity: .7; cursor: progress; }
 .brand-block h2 { margin-top: 1rem; }
 .verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: var(--radius); padding: .85rem 1rem; }
 .answer { font-size: 1.08rem; max-width: 46rem; }
+.share-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .8rem 0 1.2rem; }
 .faq dt { font-weight: 700; color: var(--navy); margin-top: 1rem; }
 .faq dd { margin: .25rem 0 0; }
 table.tools caption { caption-side: top; text-align: left; padding: .7rem .9rem .15rem; color: var(--navy); font-weight: 700; }
@@ -144,6 +145,10 @@ table.tools caption { caption-side: top; text-align: left; padding: .7rem .9rem 
 .facts-table th, .facts-table td, table.tools th, table.tools td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .facts-table th { width: 34%; color: var(--muted); font-weight: 600; }
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.table-hint { display: none; margin: .4rem 0; }
+@media (max-width: 860px) {
+  .table-hint { display: block; }
+}
 table.tools { border: 0; }
 table.tools thead th { background: #eef3f8; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .tool-head { display: flex; gap: 1rem; align-items: flex-start; }

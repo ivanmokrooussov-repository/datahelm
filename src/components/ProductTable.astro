@@ -7,7 +7,8 @@ import type { Product } from "../lib/types";
 interface Props { list: Product[]; caption?: string }
 const { list, caption } = Astro.props;
 ---
-<div class="table-scroll">
+<p class="table-hint small">Swipe sideways to see every column.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label={caption ?? "Product table"}>
     <table class="tools">
       {caption && <caption>{caption}</caption>}
       <thead>

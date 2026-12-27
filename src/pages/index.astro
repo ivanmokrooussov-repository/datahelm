@@ -8,15 +8,26 @@ import { collections } from "../lib/collections";
 import { guides } from "../lib/guides";
 import { productsInCategory, sortedProducts } from "../lib/products";
 import { roundups } from "../lib/roundups";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/schema";
 import { tools } from "../lib/tools";
 const free = sortedProducts.filter((product) => product.free_tier === "yes").length;
+const homeFaqs = [
+  {
+    question: "What is DataHelm?",
+    answer: "DataHelm is a free website at data.helmhubtools.com. It runs data tools in the browser and lists scraping, proxy, and pipeline products from each vendor’s own pages. Ivan publishes it.",
+  },
+  {
+    question: "Are the tools free, and is my file uploaded?",
+    answer: "Yes. The tools are free, they run in the browser, and the text you paste is not uploaded.",
+  },
+];
 const featured = ["csv-to-json", "csv-cleaner", "robots-tester", "scrape-calculator"].map((slug) => tools.find((tool) => tool.slug === slug)!);
 const featuredGuides = ["is-web-scraping-legal", "scrape-responsibly", "clean-a-messy-csv", "getting-started-with-no-code"].map((slug) => guides.find((guide) => guide.slug === slug)!);
 ---
 <Base
   title={`${siteName} – free data tools (${new URL(siteUrl).host})`}
   description={brandDescription()}
-  jsonLd={brandJsonLd()}
+  jsonLd={[...brandJsonLd(), faqJsonLd(homeFaqs), breadcrumbJsonLd([{ name: "Home", path: "/" }])]}
 >
   <section class="hero">
     <div>
@@ -88,11 +99,25 @@ const featuredGuides = ["is-web-scraping-legal", "scrape-responsibly", "clean-a-
       ))}
       <li><a href="/compare/scraperapi-vs-brightdata/"><strong>ScraperAPI vs Bright Data</strong><span>Monthly API credits beside a scraping API whose free offer is a trial, from their own pages.</span></a></li>
       <li><a href="/compare/scraperapi-vs-zenrows/"><strong>ScraperAPI vs ZenRows</strong><span>A renewing free credit plan beside a trial whose page states two different amounts.</span></a></li>
+      <li><a href="/compare/scraperapi-vs-crawlbase/"><strong>ScraperAPI vs Crawlbase</strong><span>Two credit-based scraping APIs, compared from their pricing pages for a small project.</span></a></li>
+      <li><a href="/compare/brightdata-vs-oxylabs/"><strong>Bright Data vs Oxylabs</strong><span>Monthly credits and a requested trial, from the vendors’ own pages.</span></a></li>
+      <li><a href="/compare/octoparse-vs-parsehub/"><strong>Octoparse vs ParseHub</strong><span>Two desktop scraping apps with a free plan described in their sources.</span></a></li>
     </ul>
     <p><a href="/compare/">All comparisons →</a></p>
   </section>
   <section class="block note">
     <h2>How the directory stays honest</h2>
     <p>A fact is copied only when it was on the vendor’s page on the date shown. If the page did not say, the row says unknown. There are no star ratings. Order is alphabetical. <a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a> is the broader software directory. This site is the tools and the practical notes. <a href="/methodology/">Read the methodology</a>.</p>
+  </section>
+  <section class="block">
+    <h2>Questions</h2>
+    <dl class="faq">
+      {homeFaqs.map((faq) => (
+        <>
+          <dt>{faq.question}</dt>
+          <dd>{faq.answer}</dd>
+        </>
+      ))}
+    </dl>
   </section>
 </Base>

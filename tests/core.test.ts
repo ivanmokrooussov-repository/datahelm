@@ -23,6 +23,10 @@ import { roundupCheckedLabel, roundups } from "../src/lib/roundups.ts";
 import { requireToolPage, toolJsonLd, toolPages } from "../src/lib/tool-answers.ts";
 import { collections } from "../src/lib/collections.ts";
 import { guides } from "../src/lib/guides.ts";
+import { llmsTxt } from "../src/lib/llms.ts";
+import { lastmodForPath } from "../src/lib/lastmod.ts";
+import { contactEmail, siteUrl } from "../src/config.ts";
+import { readFileSync } from "node:fs";
 import { examples } from "../src/lib/forms.ts";
 import { runTool } from "../src/scripts/run.ts";
 
@@ -65,7 +69,7 @@ test("only the approved affiliate links replace official visit urls", () => {
 test("directory, tools, guides, and comparisons load", () => {
   assert.ok(sortedProducts.length >= 20);
   assert.equal(tools.length, 17);
-  assert.ok(guides.length >= 7);
+  assert.ok(guides.length >= 12);
   assert.ok(comparisons.length >= 8);
   assert.ok(collections.length >= 5);
   const names = sortedProducts.map((product) => product.name);
@@ -196,6 +200,9 @@ test("brand identity distinguishes this site and only reuses the existing X prof
   assert.match(description, /datahelm\.dev/);
   assert.match(description, /datahelmtech\.com/);
   assert.match(description, /Helm Hub family/);
+  assert.match(description, /data\.helmhubtools\.com/);
+  assert.equal(siteUrl, "https://data.helmhubtools.com");
+  assert.equal(contactEmail, "hello@helmhubtools.com");
   const counts = siteCounts();
   assert.equal(counts.tools, 17);
   assert.equal(counts.products, sortedProducts.length);
@@ -248,6 +255,19 @@ test("tool answer pages and roundups are quotable and their JSON-LD parses", () 
   const fresh = comparisons.find((pair) => pair.slug === "scraperapi-vs-brightdata");
   assert.match(fresh?.verdict ?? "", /5,000/);
   assert.match(fresh?.verdict ?? "", /not a ranking|does not treat/);
+});
+
+test("growth files, llms.txt, and lastmod stay on the canonical domain", () => {
+  const key = readFileSync(new URL("../public/124490f06e19182b89a084390bee1214.txt", import.meta.url), "utf8").trim();
+  assert.equal(key, "124490f06e19182b89a084390bee1214");
+  const llms = llmsTxt();
+  assert.match(llms, /https:\/\/data\.helmhubtools\.com\//);
+  assert.match(llms, /Ivan publishes it/);
+  assert.equal(llms.includes("pages.dev"), false);
+  assert.equal(lastmodForPath("/services/parsehub/"), "2026-12-07");
+  assert.equal(lastmodForPath("/services/firecrawl/"), "2026-12-27");
+  assert.ok(guides.some((guide) => guide.slug === "open-source-data-pipelines"));
+  assert.ok(guides.some((guide) => guide.slug === "split-a-full-name-column"));
 });
 
 test("cron explains a monday morning run in UTC", () => {

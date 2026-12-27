@@ -5,13 +5,22 @@ import { affiliateDisclosure, siteName } from "../../config";
 import { collectionProducts, collections } from "../../lib/collections";
 import { comparisonCheckedLabel } from "../../lib/comparisons";
 import { anyAffiliate } from "../../lib/links";
+import { breadcrumbJsonLd, collectionPageJsonLd, itemListJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return collections.map((collection) => ({ params: { slug: collection.slug }, props: { collection } }));
 }
 const { collection } = Astro.props;
 const list = collectionProducts(collection);
 ---
-<Base title={collection.title} description={collection.description}>
+<Base
+  title={collection.title}
+  description={collection.description}
+  jsonLd={[
+    collectionPageJsonLd({ name: collection.name, description: collection.description, path: `/collections/${collection.slug}/` }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Collections", path: "/collections/" }, { name: collection.name, path: `/collections/${collection.slug}/` }]),
+    itemListJsonLd({ name: collection.name, description: collection.rule, path: `/collections/${collection.slug}/`, items: list.map((product) => ({ name: product.name, path: `/services/${product.id}/` })) }),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/collections/">Collections</a> / <span>{collection.name}</span></nav>
   <h1>{collection.name.replace(" | " + siteName, "")}</h1>
   <p class="verdict"><strong>Verdict.</strong> {collection.verdict ?? collection.lede}</p>

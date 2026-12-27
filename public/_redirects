@@ -1,3 +1,4 @@
+https://datahelm.pages.dev/* https://data.helmhubtools.com/:splat 301!
 /sitemap.xml /sitemap-index.xml 301
 /services/netnut /categories/proxy/ 301
 /services/netnut/ /categories/proxy/ 301

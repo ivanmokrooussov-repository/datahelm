@@ -1,5 +1,5 @@
 ---
-import { affiliateDisclosure, siteName, sites } from "../config";
+import { affiliateDisclosure, contactEmail, siteName, sites } from "../config";
 const links: [string, string][] = [
   ["/affiliate-disclosure/", "Affiliate disclosure"],
   ["/privacy/", "Privacy"],
@@ -24,6 +24,6 @@ const links: [string, string][] = [
         <li><a href={href} rel={href.startsWith("http") ? "noopener" : undefined} target={href.startsWith("http") ? "_blank" : undefined}>{label}</a></li>
       ))}
     </ul>
-    <p class="fine">{siteName} · Tools run in your browser. Your data stays on this device. No account. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.</p>
+    <p class="fine">{siteName} · Ivan publishes it. Tools run in your browser. Your data stays on this device. No account. Contact <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.</p>
   </div>
 </footer>

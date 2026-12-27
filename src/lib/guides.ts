@@ -64,7 +64,7 @@ export const guides: Guide[] = [
     ],
     related: ["scrape-responsibly", "scraping-api-vs-your-own", "robots-txt-in-plain-language"],
     toolSlugs: ["robots-tester", "sitemap-parser"],
-    links: [{ href: "https://indexhelm.pages.dev", label: "IndexHelm, for a broader software directory" }],
+    links: [{ href: "https://index.helmhubtools.com", label: "IndexHelm, for a broader software directory" }],
   },
   {
     slug: "scrape-responsibly",
@@ -133,6 +133,12 @@ export const guides: Guide[] = [
         ],
       },
       {
+        h: "Worked example: 50,000 pages",
+        p: [
+          "Open the scrape calculator. Type 50,000 pages, 1 request per page, and 2 requests per second. The time is 50,000 divided by 2, which is 25,000 seconds, about 6.9 hours. Credits and price are numbers you type from the vendor page. If a standard page costs 1 credit and you type a price of USD 0.001 per credit, 50,000 credits cost USD 50. Harder pages can cost more than one credit. The calculator does not look up a vendor rate.",
+        ],
+      },
+      {
         h: "Where the directory fits",
         p: [
           "The directory lists what each vendor's own page said about a free plan or a trial, and the official URL. It does not rank them. IndexHelm, the sister site, is a broad directory of AI software and already mentions some of these products. DataHelm is the working tools and the practical notes.",
@@ -144,7 +150,7 @@ export const guides: Guide[] = [
     productIds: ["apify", "firecrawl", "scrapingbee", "zenrows", "zyte"],
     links: [
       { href: "/directory/", label: "The directory" },
-      { href: "https://indexhelm.pages.dev", label: "IndexHelm" },
+      { href: "https://index.helmhubtools.com", label: "IndexHelm" },
     ],
   },
   {
@@ -186,13 +192,39 @@ export const guides: Guide[] = [
     slug: "clean-a-messy-csv",
     title: "How to clean a messy CSV | DataHelm",
     h1: "How to clean a messy CSV",
-    description: "A short routine for a CSV that will not open cleanly: delimiter, quotes, spaces, and duplicate rows. The cleaner runs in your browser.",
-    lede: "Most “broken” spreadsheets are a delimiter, a quote, or a space. You can fix those on this site without uploading the file.",
+    description: "Fix a CSV that opens as one column in Excel, or that breaks on quotes, spaces, and duplicate rows. Worked examples, and a cleaner that runs in your browser.",
+    lede: "If Excel shows the whole row in one cell, the file is usually using a semicolon or a tab, or a quote was never closed. You can check that here without uploading the file.",
     sections: [
       {
-        h: "Look before you convert",
+        h: "Direct answer",
         p: [
-          "Open the cleaner and paste a few dozen rows, not the whole export, until the table looks right. If every row is one cell, the delimiter is probably a semicolon or a tab. Change it and look again.",
+          "Paste a few dozen rows into the CSV cleaner. If every row is one cell, change the delimiter from comma to semicolon or tab and look again. If a name contains a comma, that field must be wrapped in quotes. Then trim spaces and drop duplicate rows. The cleaner writes quotes back when a field contains the delimiter.",
+        ],
+      },
+      {
+        h: "Worked example: one column in Excel",
+        p: [
+          "A European export often looks like this when you paste it:",
+        ],
+        ul: [
+          "name;city",
+          "Ada;Paris",
+          "Lin;Lima",
+        ],
+      },
+      {
+        h: "What to do with that paste",
+        ol: [
+          "Open the CSV cleaner and paste those three lines.",
+          "Set the delimiter to a semicolon.",
+          "Leave “first row is headers” as the cleaner’s table shows it. You should see two columns, name and city.",
+          "If you then need JSON, send the cleaned comma CSV to the CSV to JSON tool.",
+        ],
+      },
+      {
+        h: "Worked example: broken quotes",
+        p: [
+          "This row is valid CSV: Ada,\"Paris, France\". This row is not: Ada,\"Paris, France. The closing quote is missing, so the cleaner reports an error instead of guessing where the field ends. Add the missing quote, then run it again.",
         ],
       },
       {
@@ -205,13 +237,13 @@ export const guides: Guide[] = [
         ],
       },
       {
-        h: "Then split or join",
+        h: "Then split a Full Name column",
         p: [
-          "A “City, Country” column can be split into two. Two columns can be joined with a comma. Use the column tool after the file parses. Column 1 means the first column, not zero.",
+          "A “Full Name” column such as Ada Lovelace can be split on a space into first and last name. Use the column tool after the file parses. Column 1 means the first column, not zero. A name with two spaces, or a single name with no space, needs a look before you trust the split.",
         ],
       },
     ],
-    related: ["csv-vs-json", "getting-started-with-no-code"],
+    related: ["csv-vs-json", "getting-started-with-no-code", "split-a-full-name-column"],
     toolSlugs: ["csv-cleaner", "columns", "csv-to-json", "line-tools"],
   },
   {
@@ -274,7 +306,7 @@ export const guides: Guide[] = [
         ],
       },
     ],
-    related: ["csv-vs-json", "clean-a-messy-csv", "scraping-api-vs-your-own"],
+    related: ["csv-vs-json", "clean-a-messy-csv", "scraping-api-vs-your-own", "open-source-data-pipelines"],
     toolSlugs: ["cron-explainer", "csv-cleaner"],
     productIds: ["zapier", "make", "n8n", "pipedream", "airbyte", "fivetran"],
     links: [{ href: "/collections/free-hosted-automation/", label: "Free hosted automation" }],
@@ -298,6 +330,28 @@ export const guides: Guide[] = [
         p: [
           "The tester follows a common reading of the spec. The longest user-agent name that matches the start of your agent wins over a star. Inside that group, the longest matching path wins. If Allow and Disallow are the same length, Allow wins.",
           "Crawl-delay is reported when the file has one. It is not a block.",
+        ],
+      },
+      {
+        h: "Worked example: Allow and Disallow conflict",
+        p: [
+          "Paste this file into the robots.txt tester, with the user agent Googlebot:",
+        ],
+        ul: [
+          "User-agent: *",
+          "Disallow: /private",
+          "Allow: /private/public",
+        ],
+      },
+      {
+        h: "What the tester should say",
+        ol: [
+          "https://example.com/about is allowed, because no rule matches that path.",
+          "https://example.com/private/secret is blocked, because Disallow: /private is the longest match.",
+          "https://example.com/private/public is allowed, because Allow: /private/public is longer than Disallow: /private.",
+        ],
+        p: [
+          "If two rules have the same path length, Allow wins. A more specific user-agent group, such as User-agent: Googlebot, wins over User-agent: * when the name matches the start of the agent you typed.",
         ],
       },
     ],
@@ -352,6 +406,91 @@ export const guides: Guide[] = [
     related: ["scraping-api-vs-your-own", "scrape-responsibly"],
     toolSlugs: ["scrape-calculator", "cron-explainer"],
     links: [{ href: "/directory/?category=Scraping", label: "Scraping directory" }],
+  },
+  {
+    slug: "open-source-data-pipelines",
+    title: "Open-source tools for moving data into a warehouse | DataHelm",
+    h1: "Open-source tools for moving data into a warehouse",
+    description: "Airbyte, Meltano, dbt, and n8n compared on what their own pages say about self-hosting, licenses, and the job each tool actually does. Not a ranking.",
+    lede: "The best open-source tool depends on the job. Loading a warehouse, transforming tables already in the warehouse, and running a workflow are three different jobs.",
+    sections: [
+      {
+        h: "Direct answer",
+        p: [
+          "If you need to copy data from apps and databases into a warehouse and you want software you can host, start with Airbyte Core or Meltano Open. Both pages say you can run the software yourself. dbt Core transforms data that is already in the warehouse. n8n is workflow automation with a self-hosted Community Edition. None of these rows is a ranking.",
+        ],
+      },
+      {
+        h: "Worked example: pick by job",
+        ol: [
+          "You need Postgres and a SaaS app copied into Snowflake every hour: look at a loader. Airbyte’s pricing page says Core is free to self-host under the Elastic License 2.0, which is not an OSI open-source license. Meltano’s comparison page says the engine is under the MIT licence, and the docs say Meltano Open is free and you host it.",
+          "The tables are already in the warehouse and you need SQL models: look at dbt. The pricing page says the Developer plan is free, and dbt Core is published under Apache License 2.0.",
+          "You need a scheduled workflow that calls APIs and then writes a row: look at n8n. The pricing page says a standard self-hosted Community Edition is on GitHub. It does not call that edition open source in the text we read.",
+        ],
+      },
+      {
+        h: "What this page will not do",
+        ul: [
+          "It will not invent a speed or a success rate.",
+          "It will not treat a source-available license as the same thing as an OSI license.",
+          "Fivetran is a managed loader in the directory. Its page does not describe a self-hosted open-source edition, so it is not in the self-host collection.",
+        ],
+      },
+    ],
+    related: ["getting-started-with-no-code", "csv-vs-json", "scraping-api-vs-your-own"],
+    toolSlugs: ["csv-to-json", "cron-explainer"],
+    productIds: ["airbyte", "meltano", "dbt", "n8n", "fivetran"],
+    links: [
+      { href: "/categories/data-pipeline/", label: "Data pipeline category" },
+      { href: "/collections/run-the-pipeline-yourself/", label: "Best for running the pipeline yourself" },
+      { href: "/collections/load-a-warehouse/", label: "Best for loading a warehouse" },
+    ],
+  },
+  {
+    slug: "split-a-full-name-column",
+    title: "How to split a Full Name column into first and last name | DataHelm",
+    h1: "How to split a Full Name column",
+    description: "Split a Full Name column into first and last name in a CSV, in the browser, with a worked example. Nothing is uploaded.",
+    lede: "If the CSV has one Full Name column, split it on the space. Check names that have no space, or more than one space, before you use the result.",
+    sections: [
+      {
+        h: "Direct answer",
+        p: [
+          "Open the column splitter, paste the CSV, turn on headers, choose the Full Name column, and split on a space. The tool writes first and last name columns. It runs in the browser. The file is not uploaded.",
+        ],
+      },
+      {
+        h: "Worked example",
+        p: [
+          "Paste this CSV:",
+        ],
+        ul: [
+          "full_name,city",
+          "Ada Lovelace,London",
+          "Lin Manuel,Lima",
+        ],
+      },
+      {
+        h: "Steps",
+        ol: [
+          "Open the column splitter and merger.",
+          "Paste the CSV. Leave the delimiter as a comma. Turn on “First row is headers”.",
+          "Choose Split one column. Set the column to full_name. Set the separator to a single space.",
+          "Run it. You should get full_name_1 and full_name_2, with Ada and Lovelace on the first data row.",
+          "Rename those columns in a spreadsheet if you need First name and Last name.",
+        ],
+      },
+      {
+        h: "When the split is wrong",
+        ul: [
+          "A single name with no space stays in the first new column, and the second is empty.",
+          "A name with two spaces, such as a middle name, becomes more than two pieces if you split on every space. Split once, or clean the column first.",
+          "A comma inside a quoted name is fine. A missing quote is not. Clean the CSV first if the table looks wrong.",
+        ],
+      },
+    ],
+    related: ["clean-a-messy-csv", "csv-vs-json"],
+    toolSlugs: ["columns", "csv-cleaner"],
   },
 ];
 

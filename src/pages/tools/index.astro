@@ -1,12 +1,43 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { siteName, siteUrl } from "../../config";
+import { breadcrumbJsonLd, collectionPageJsonLd, faqJsonLd, itemListJsonLd } from "../../lib/schema";
 import { toolGroups, tools } from "../../lib/tools";
+const faqs = [
+  { question: "How do I filter and reshape a JSON document with JMESPath?", answer: "Open the JMESPath tester, paste the JSON, and type the expression. The query runs in the browser." },
+  { question: "How do I sort a list of names and change case?", answer: "Open Lines, sort, and case. Paste one name per line, choose A to Z, and pick uppercase or lowercase." },
+  { question: "Is there a free tool to pull a table out of HTML and save it as CSV?", answer: "Yes. Paste the HTML into HTML table to CSV. The page does not fetch the website." },
+  { question: "How do I create a sitemap.xml from a list of URLs?", answer: "Open the sitemap builder, paste one URL per line, and copy the XML. A last-modified date is added only if you type one." },
+  { question: "How do I convert YAML to JSON, or JSON to YAML?", answer: "Open JSON and YAML, pick the direction, and paste the text. Indentation matters on the way back from YAML." },
+  { question: "How do I turn a JSON array of records into a CSV?", answer: "Open JSON to CSV, paste the array, and download the spreadsheet paste. Nested values stay as JSON text in the cell." },
+  { question: "How do I split a Full Name column into first and last name?", answer: "Open the column splitter, choose the Full Name column, and split on a space. Check names with no space, or more than one space." },
+  { question: "How do I strip UTM parameters from a list of URLs?", answer: "Open the URL list cleaner, paste one URL per line, and leave tracking-parameter removal on." },
+  { question: "How do I convert an XML feed into JSON?", answer: "Open JSON and XML, choose XML to JSON, and paste the feed. Repeated names become arrays." },
+  { question: "What is the best free tool to convert CSV to JSON without uploading the file?", answer: "Use CSV to JSON on this site. It runs in the browser and does not upload the paste." },
+];
 ---
-<Base title={`Free data tools | ${siteName} (${new URL(siteUrl).host})`} description={`CSV, JSON, robots.txt, sitemaps, and a scrape calculator. Every tool runs in your browser. Nothing is uploaded. This is the free tool site at ${new URL(siteUrl).host}, not another company named DataHelm.`}>
+<Base
+  title={`Free data tools | ${siteName} (${new URL(siteUrl).host})`}
+  description={`CSV, JSON, robots.txt, sitemaps, and a scrape calculator. Every tool runs in your browser. Nothing is uploaded. This is the free tool site at ${new URL(siteUrl).host}, not another company named DataHelm.`}
+  jsonLd={[
+    collectionPageJsonLd({ name: "Free data tools", description: "Browser tools for CSV, JSON, robots.txt, and sitemaps.", path: "/tools/" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Tools", path: "/tools/" }]),
+    itemListJsonLd({ name: "DataHelm tools", description: "Browser tools on DataHelm.", path: "/tools/", items: tools.map((tool) => ({ name: tool.name, path: `/tools/${tool.slug}/` })) }),
+    faqJsonLd(faqs),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Tools</span></nav>
   <h1>Tools</h1>
   <p class="lede">Each tool runs in your browser. The text you paste is not sent to {siteName}, because this site has no server that receives it.</p>
+  <h2>Common jobs</h2>
+  <dl class="faq">
+    {faqs.map((faq) => (
+      <>
+        <dt>{faq.question}</dt>
+        <dd>{faq.answer}</dd>
+      </>
+    ))}
+  </dl>
   {toolGroups.map((group) => (
     <section class="block">
       <h2>{group}</h2>

@@ -22,7 +22,7 @@ export const collections: Collection[] = [
     lede: "These pages describe a free allowance you can keep, with limits. A trial that ends is in a different collection. 'Best for' means the free plan matches that job. It is not a score.",
     rule: "The vendor's page describes a recurring free plan for fetching pages, running a browser, or building a scrape. One-time trials are excluded.",
     ids: ["apify", "brightdata", "browserless", "diffbot", "firecrawl", "octoparse", "parsehub", "zenrows", "zyte"],
-    verdict: "Stay on this list when the vendor describes a free allowance that continues. ZenRows’ page describes 5,000 credits a month. Apify’s page describes USD 5 of platform usage a month. Bright Data’s free-tier page describes 5,000 API credits a month and says proxy products are not in that allowance. A one-time trial is a different collection. Alphabetical order is not a ranking.",
+    verdict: "Stay on this list when the vendor describes a free allowance that continues. ZenRows’ page describes 5,000 credits a month. Apify’s page describes USD 5 of platform usage a month. Bright Data’s free-tier page describes 5,000 credits a month that can be spent on its APIs and, after verification, on proxies. A one-time trial is a different collection. Alphabetical order is not a ranking.",
   },
   {
     slug: "scrape-trial-no-card",
@@ -50,7 +50,7 @@ export const collections: Collection[] = [
     lede: "One of these is an ongoing free plan. The others are credits or a short trial, and one trial turns into a paid plan unless you cancel. The list is alphabetical.",
     rule: "The vendor's page describes a way to send proxy traffic before you pay.",
     ids: ["brightdata", "decodo", "oxylabs", "webshare"],
-    verdict: "Webshare’s pricing FAQ describes an ongoing free plan of 10 shared proxies and 1 GB a month, with no credit card. Decodo’s residential page describes a 3-day trial of 100 MB that activates the plan you picked unless you cancel. Oxylabs describes welcome credits, not a free plan on the pricing page. Bright Data’s proxy trial is separate from its monthly API credits. Read the cancel rule before you start a trial. The order is alphabetical, not a ranking.",
+    verdict: "Webshare’s pricing FAQ describes an ongoing free plan of 10 shared proxies and 1 GB a month, with no credit card. Decodo’s residential page describes a 3-day trial of 100 MB that activates the plan you picked unless you cancel. Oxylabs’ free-proxies page describes a trial you request, subject to approval, not a free plan on the pricing page. Bright Data’s free-tier doc says monthly credits can be spent on proxies after a verified business email and a payment method. Read the cancel rule before you start a trial. The order is alphabetical, not a ranking.",
   },
   {
     slug: "run-the-pipeline-yourself",

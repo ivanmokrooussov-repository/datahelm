@@ -2,8 +2,16 @@
 import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { roundups } from "../../lib/roundups";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 ---
-<Base title={`Roundups | ${siteName}`} description="Best-free and alternatives pages for data tools, each with a verdict and a comparison table. Checked December 2026.">
+<Base
+  title={`Roundups | ${siteName}`}
+  description="Best-free and alternatives pages for data tools, each with a verdict and a comparison table. Checked December 2026."
+  jsonLd={[
+    collectionPageJsonLd({ name: "Roundups", description: "Best-free and alternatives pages.", path: "/roundups/" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Roundups", path: "/roundups/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Roundups</span></nav>
   <h1>Roundups</h1>
   <p class="lede">Each page opens with a verdict and a table dated Checked December 2026. Facts about other people’s tools are copied only from pages this site opened.</p>

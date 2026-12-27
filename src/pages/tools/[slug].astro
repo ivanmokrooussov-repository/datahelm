@@ -1,10 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ShareLink from "../../components/ShareLink.astro";
 import ToolForm from "../../components/ToolForm.astro";
 import { siteName } from "../../config";
 import { examples } from "../../lib/forms";
 import { explainCron } from "../../lib/cron";
 import { requireToolPage, toolJsonLd } from "../../lib/tool-answers";
+import { breadcrumbJsonLd } from "../../lib/schema";
 import { tools } from "../../lib/tools";
 import { runTool } from "../../scripts/run";
 export function getStaticPaths() {
@@ -33,12 +35,13 @@ const others = tools.filter((item) => item.group === tool.group && item.slug !==
   title={`${tool.name} | ${siteName}`}
   description={page.answer}
   wide
-  jsonLd={toolJsonLd(tool, page)}
+  jsonLd={[...toolJsonLd(tool, page), breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Tools", path: "/tools/" }, { name: tool.name, path: `/tools/${tool.slug}/` }])]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / <span>{tool.name}</span></nav>
   <h1>{tool.name}</h1>
   <p class="lede">{tool.description}</p>
   <p class="answer">{page.answer}</p>
+  <ShareLink label="Copy this tool link" />
   <ToolForm tool={tool} />
   <h2>Worked example</h2>
   <p>{page.exampleNote}</p>

@@ -1,21 +1,114 @@
 ---
 import Base from "../../layouts/Base.astro";
-import ProductTable from "../../components/ProductTable.astro";
-import { siteName } from "../../config";
-import { comparisonCheckedLabel } from "../../lib/comparisons";
+import ShareLink from "../../components/ShareLink.astro";
+import Visit from "../../components/Visit.astro";
+import { affiliateDisclosure, siteName, siteUrl } from "../../config";
+import { comparisons } from "../../lib/comparisons";
+import { FREE_LABEL, longDate } from "../../lib/format";
+import { anyAffiliate } from "../../lib/links";
+import { categoryByName } from "../../lib/categories";
 import { primaryCategory, productsInCategory, sortedProducts } from "../../lib/products";
+import { breadcrumbJsonLd, itemListJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return sortedProducts.map((product) => ({ params: { id: product.id }, props: { product } }));
 }
 const { product } = Astro.props;
 const category = primaryCategory(product);
+const categorySlug = categoryByName(category)!.slug;
 const others = productsInCategory(category).filter((item) => item.id !== product.id);
+const pairs = comparisons.filter((pair) => pair.left === product.id || pair.right === product.id);
+const freePeers = others.filter((item) => item.free_tier === "yes");
+const trialPeers = others.filter((item) => item.free_tier === "trial_only");
+const priceText = (item: typeof product) => item.starting_price ? item.starting_price.summary : "Not listed";
 ---
-<Base title={`Alternatives to ${product.name} | ${siteName}`} description={`Other ${category.toLowerCase()} products in the DataHelm directory, in alphabetical order. Not a ranking.`}>
+<Base
+  title={`Alternatives to ${product.name} | ${siteName}`}
+  description={`How to compare other ${category.toLowerCase()} products with ${product.name} using free-plan, pricing-model, and starting-price facts from each vendor page. Alphabetical, not a ranking.`}
+  wide
+  jsonLd={[
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: product.name, path: `/services/${product.id}/` },
+      { name: `Alternatives to ${product.name}`, path: `/alternatives/${product.id}/` },
+    ]),
+    itemListJsonLd({
+      name: `Alternatives to ${product.name}`,
+      description: `Other ${category.toLowerCase()} products in the DataHelm directory, with free-plan and pricing facts.`,
+      path: `/alternatives/${product.id}/`,
+      items: others.map((item) => ({ name: item.name, path: `/services/${item.id}/` })),
+    }),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/services/${product.id}/`}>{product.name}</a> / <span>Alternatives</span></nav>
   <h1>Alternatives to {product.name}</h1>
-  <p class="verdict"><strong>Verdict.</strong> These are the other {category.toLowerCase()} products already in the DataHelm directory, in alphabetical order. The table is what each vendor’s own page said. It does not claim that any of them replaces {product.name}, and it is not a ranking.</p>
-  <p class="lede">Open a name for the sources and the day that page was read. Those days are in December 2026.</p>
-  <p><a href={`/services/${product.id}/`}>Back to {product.name}</a></p>
-  <ProductTable list={others} caption={comparisonCheckedLabel} />
+  <p class="answer"><strong>Direct answer.</strong> If you are leaving {product.name}, start with the other {category.toLowerCase()} products already listed here. Compare the free-plan label, what that offer covers, how the vendor charges, and any starting price copied from the official pricing page. The list stays alphabetical. It is not a ranking, and it does not claim that any row replaces {product.name}.</p>
+  <p class="lede">{product.name} is listed as {FREE_LABEL[product.free_tier].toLowerCase()}. {product.free_note} How they charge: {product.pricing_model}{product.starting_price ? ` Starting price copied from the pricing page: ${product.starting_price.summary}.` : " No starting price was copied, because the pricing page did not show one on the check date."} Checked {longDate(product.date_verified)}.</p>
+  <ShareLink />
+  <h2>How to choose without a score</h2>
+  <ol>
+    <li>Match the job. A hosted browser, a scraping API, a desktop app, a proxy network, and a warehouse loader are different products even when they share a category.</li>
+    <li>Read the free-plan label. Free plan means an allowance the page says you can keep. Trial only means a block of credits or a short window. No free plan found means the page said there is not one.</li>
+    <li>Read how they charge. Credits, gigabytes, monthly active rows, and seats are not the same unit. Do not add them together.</li>
+    <li>Use a starting price only when this site copied one from the vendor’s pricing page. Confirm the current plan on that vendor’s site before you buy.</li>
+    <li>Open the product page for the sources and the day that page was read.</li>
+  </ol>
+  <p><a href={`/services/${product.id}/`}>Back to {product.name}</a> · <a href={`/categories/${categorySlug}/`}>{category} category</a></p>
+  {anyAffiliate([product, ...others]) && <p class="aff-note">{affiliateDisclosure}</p>}
+  <h2>Other {category.toLowerCase()} products, with the facts used to choose</h2>
+  <p class="small">Alphabetical. A starting price appears only when that vendor’s pricing page listed one. This table does not pick a winner.</p>
+  <p class="table-hint small">Swipe sideways to see every column.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={`Alternatives to ${product.name}`}>
+    <table class="tools">
+      <caption>Compared with {product.name} on free plan, pricing model, and starting price</caption>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Free plan</th>
+          <th>How they charge</th>
+          <th>Starting price</th>
+          <th>Best-fit job, from the listing</th>
+          <th>Checked</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {others.map((item) => (
+          <tr>
+            <td><a href={`/services/${item.id}/`}>{item.name}</a></td>
+            <td><span class={`pill free-${item.free_tier}`}>{FREE_LABEL[item.free_tier]}</span></td>
+            <td>{item.pricing_model}</td>
+            <td>{priceText(item)}</td>
+            <td>{item.description}</td>
+            <td>{longDate(item.date_verified)}</td>
+            <td><Visit product={item} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {freePeers.length > 0 && (
+    <>
+      <h2>Same category, free plan described</h2>
+      <p>These rows are here because the vendor page described a free plan you can keep. That is a filter, not a ranking.</p>
+      <ul class="chips">{freePeers.map((item) => <li><a href={`/services/${item.id}/`}>{item.name}</a></li>)}</ul>
+    </>
+  )}
+  {trialPeers.length > 0 && (
+    <>
+      <h2>Same category, trial only</h2>
+      <p>These pages described a trial or a one-time credit block, not a plan that renews.</p>
+      <ul class="chips">{trialPeers.map((item) => <li><a href={`/services/${item.id}/`}>{item.name}</a></li>)}</ul>
+    </>
+  )}
+  {pairs.length > 0 && (
+    <>
+      <h2>Side-by-side pages that include {product.name}</h2>
+      <ul class="chips">{pairs.map((pair) => {
+        const otherId = pair.left === product.id ? pair.right : pair.left;
+        const other = sortedProducts.find((item) => item.id === otherId)!;
+        return <li><a href={`/compare/${pair.slug}/`}>{product.name} vs {other.name}</a></li>;
+      })}</ul>
+    </>
+  )}
+  <p class="small">Open a name for the sources. <a href="/methodology/">How facts are checked</a>.</p>
 </Base>

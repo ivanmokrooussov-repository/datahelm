@@ -1,11 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
-import { siteName } from "../config";
+import { contactEmail, siteName } from "../config";
+import { breadcrumbJsonLd } from "../lib/schema";
 ---
-<Base title={`Methodology | ${siteName}`} description={`How ${siteName} checks a vendor page, what “free plan” means, and what the site refuses to invent.`}>
+<Base
+  title={`Methodology | ${siteName}`}
+  description={`How ${siteName} checks a vendor page, what “free plan” means, and what the site refuses to invent.`}
+  jsonLd={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Methodology", path: "/methodology/" }])}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Methodology</span></nav>
   <h1>Methodology</h1>
   <p class="lede">The directory is a reading of public pages, with the date of the reading. It is not a test of which product works better.</p>
+  <h2>Editorial note</h2>
+  <p>Ivan publishes DataHelm. A fact is gathered by opening the vendor’s own pricing, docs, or help page and writing down what that page said, plus the date. If two sentences on the same site disagree, the row says so. If a page does not render, the row keeps the last reading that did, and the date stays on that earlier check. Nothing on this site is a star rating, a paid placement, or a claim that a product was benchmarked here.</p>
   <h2>What gets copied</h2>
   <ul>
     <li>Whether the page describes a free plan, a trial, neither, or does not say.</li>
@@ -28,4 +35,6 @@ import { siteName } from "../config";
   <p>A product is removed when its official domain no longer shows the product. NetNut was removed on 19 December 2026 because netnut.io answered with a page titled “Seized by the Federal Bureau of Investigation”. The proxy category records that check. This site does not link to that domain.</p>
   <h2>Tools</h2>
   <p>A tool is included only if the result is computed from what you typed. The cost calculator does not contain a vendor's rate. The sitemap builder does not invent a last-modified date. The robots.txt tester does not fetch a website.</p>
+  <h2>Corrections</h2>
+  <p>Send the official page that shows the current fact to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. The row is updated only after that page is checked again.</p>
 </Base>
