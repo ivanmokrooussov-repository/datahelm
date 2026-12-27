@@ -207,3 +207,5 @@ pre.record { background: var(--navy); color: #dbe7f3; padding: .9rem 1rem; borde
 .result-bad { background: #fff1f2; color: #9f1239; }
 .tool-notes { margin: .7rem 0 0; padding-left: 1.15rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.demo-block { margin: 1.4rem 0 0; }
+.demo-video { display: block; width: min(100%, 52rem); height: auto; background: var(--navy); border: 1px solid var(--line); border-radius: var(--radius); }

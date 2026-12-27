@@ -71,7 +71,7 @@ Do not run that script from CI. The live key URL is `https://data.helmhubtools.c
 - `src/lib` — the rules: categories, guides, comparisons, and the tool logic.
 - `src/data/products.ts` — the directory facts.
 - `src/config.ts` — the site name, the public address, the share image path, the contact link, and `affiliateLinks`.
-- `public` — the icon, the share image, `robots.txt`, the IndexNow key, and the extra response headers.
+- `public` — the icon, the share image, `robots.txt`, the IndexNow key, the extra response headers, and the CSV cleaner demo video.
 - `scripts/submit-indexnow.mjs` — submits sitemap URLs to IndexNow. Run it by hand after a deploy.
 
 ## Build
