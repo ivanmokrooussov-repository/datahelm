@@ -2,8 +2,16 @@
 import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { collections } from "../../lib/collections";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "../../lib/schema";
 ---
-<Base title={`Collections | ${siteName}`} description="Best-for collections. Each one follows a rule taken from the vendors' own pages. Alphabetical, not a ranking.">
+<Base
+  title={`Collections | ${siteName}`}
+  description="Best-for collections. Each one follows a rule taken from the vendors' own pages. Alphabetical, not a ranking."
+  jsonLd={[
+    collectionPageJsonLd({ name: "Collections", description: "Best-for collections.", path: "/collections/" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Collections", path: "/collections/" }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Collections</span></nav>
   <h1>Collections</h1>
   <p class="lede">“Best for” means the vendor’s page matches the rule. It is not a score, and the names stay alphabetical.</p>

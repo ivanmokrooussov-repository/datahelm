@@ -1,12 +1,13 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Visit from "../../components/Visit.astro";
-import { affiliateDisclosure, siteUrl } from "../../config";
+import { affiliateDisclosure } from "../../config";
 import { categoryByName } from "../../lib/categories";
 import { comparisons } from "../../lib/comparisons";
 import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
 import { anyAffiliate } from "../../lib/links";
 import { primaryCategory, productsInCategory, sortedProducts } from "../../lib/products";
+import { breadcrumbJsonLd, softwareJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return sortedProducts.map((product) => ({ params: { id: product.id }, props: { product } }));
 }
@@ -14,20 +15,24 @@ const { product } = Astro.props;
 const category = categoryByName(primaryCategory(product))!;
 const others = productsInCategory(category.name).filter((item) => item.id !== product.id);
 const pairs = comparisons.filter((pair) => pair.left === product.id || pair.right === product.id);
-const pageUrl = new URL(`/services/${product.id}/`, siteUrl).href;
 ---
 <Base
   title={`${product.name}: free plan and sources | DataHelm`}
   description={`${product.description} Checked ${longDate(product.date_verified)}.`}
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl + "/" },
-      { "@type": "ListItem", position: 2, name: category.name, item: new URL(`/categories/${category.slug}/`, siteUrl).href },
-      { "@type": "ListItem", position: 3, name: product.name, item: pageUrl },
-    ],
-  }}
+  jsonLd={[
+    softwareJsonLd({
+      name: product.name,
+      description: product.description,
+      path: `/services/${product.id}/`,
+      officialUrl: product.official_url,
+      dateModified: product.date_verified,
+    }),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: category.name, path: `/categories/${category.slug}/` },
+      { name: product.name, path: `/services/${product.id}/` },
+    ]),
+  ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${category.slug}/`}>{category.name}</a> / <span>{product.name}</span></nav>
   <div class="tool-head">

@@ -11,7 +11,7 @@ import { tools } from "./tools.ts";
  */
 export const brandSameAs = [sites.x] as const;
 
-export const brandAlternateName = ["datahelm.pages.dev", "DataHelm free data tools"] as const;
+export const brandAlternateName = ["data.helmhubtools.com", "DataHelm free data tools"] as const;
 
 export function siteCounts() {
   return {
@@ -30,7 +30,7 @@ export function brandSentence(counts = siteCounts()): string {
 export const brandLookalikes =
   "It is not the Laravel crawling package whose homepage at datahelm.dev is titled DataHelm Crawler, and it is not Datahelm Technologies, the IT consultancy whose homepage at datahelmtech.com describes cloud and data consulting in Lakewood, Colorado. Other organizations also use the DataHelm name.";
 
-export const brandDistinction = `This site is datahelm.pages.dev, and it is part of the Helm Hub family. ${brandLookalikes}`;
+export const brandDistinction = `This site is data.helmhubtools.com, and it is part of the Helm Hub family. ${brandLookalikes}`;
 
 export function brandDescription(counts = siteCounts()): string {
   return `${brandSentence(counts)} ${brandDistinction}`;

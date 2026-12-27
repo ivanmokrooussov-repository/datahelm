@@ -10,7 +10,7 @@ export interface Comparison {
   verdict?: string;
 }
 
-/** Shown on every comparison table. The underlying readings are dated 7 December 2026. */
+/** Shown on every comparison table. Product rows carry the day that vendor page was read. */
 export const comparisonCheckedLabel = "Checked December 2026";
 
 export const comparisons: Comparison[] = [
@@ -41,6 +41,7 @@ export const comparisons: Comparison[] = [
     right: "crawlbase",
     description: "ScraperAPI and Crawlbase compared from their pricing pages, including the trial wording.",
     lede: "Both start with credits rather than a large monthly free plan. ScraperAPI's own page states two different credit amounts. Crawlbase states a starter amount that can grow if you finish setup.",
+    verdict: "For a small project, neither page describes a large renewing free plan. ScraperAPI’s pricing page states a 7-day trial of 5,000 credits and an FAQ figure of 1,000 credits a month, so this table does not treat either as a settled free plan. Crawlbase’s pricing page says every new account starts with 1,000 free credits, no card, and that finishing setup can raise that to 5,000. After that, Crawlbase pay as you go has no monthly fee. ScraperAPI’s first paid plan on the page is Hobby at USD 49 a month. Crawlbase’s first subscription on the page is USD 99 a month, with pay as you go as a separate way to pay. Cheaper depends on the pages you fetch and the credits those pages cost. This is not a ranking.",
   },
   {
     slug: "zyte-vs-diffbot",
@@ -54,7 +55,8 @@ export const comparisons: Comparison[] = [
     left: "brightdata",
     right: "oxylabs",
     description: "Bright Data and Oxylabs compared on free credits, proxies, and the pages we checked.",
-    lede: "Both sell proxies and scraping APIs. Bright Data describes a monthly credit pool that does not include proxies, plus a separate proxy trial. Oxylabs describes welcome credits and paid plans.",
+    lede: "Both sell proxies and scraping APIs. Bright Data describes a monthly credit pool that can include proxies after verification. Oxylabs describes paid plans and a trial you request.",
+    verdict: "Read Bright Data’s column when you need the 5,000 monthly credits its free-tier page describes, including proxies after a verified business email and a payment method. Read Oxylabs’ column when you want one subscription that covers proxies and scrape APIs, with a Starter price printed on the pricing page. Oxylabs’ free-proxies page describes a trial you request, subject to approval. This is not a ranking.",
   },
   {
     slug: "browserless-vs-firecrawl",
@@ -69,6 +71,7 @@ export const comparisons: Comparison[] = [
     right: "parsehub",
     description: "Octoparse and ParseHub compared. Both are desktop scraping apps with a free plan described in their own pages.",
     lede: "Both are apps for building a scrape without writing the request yourself. Octoparse's pricing page rendered. ParseHub's pricing page did not, so that column leans on the help center and says so.",
+    verdict: "A beginner can start on either free plan described in the sources. Octoparse’s pricing page says Free is USD 0, no credit card, with tasks on your own computer, 10 saved tasks, and 2,000 rows a month from templates, the AI assistant, MCP, and the API. ParseHub’s help article from 18 June 2024 says the free plan includes up to 5 projects, and a pagination article says 200 pages per run. ParseHub’s live pricing page did not render on the check dates, so this page does not pick a paid plan. This is not a ranking.",
   },
   {
     slug: "webshare-vs-decodo",
@@ -145,8 +148,8 @@ export const comparisons: Comparison[] = [
     left: "scraperapi",
     right: "brightdata",
     description: "ScraperAPI and Bright Data compared on free credits and how each official page says you pay. Checked December 2026.",
-    lede: "ScraperAPI sells a scraping API billed in credits. Bright Data sells proxies and several scraping APIs, and its free-tier page separates monthly API credits from a short proxy trial.",
-    verdict: "Read Bright Data’s column when you need the monthly credit pool its free-tier page describes for Web Unlocker, SERP, Web Scraper, Scraper Studio, and Browser API: 5,000 credits, renewing on the first of the month, with proxies excluded. Read ScraperAPI’s column when you want one scraping API sold as monthly credit plans. ScraperAPI’s pricing page states both a 7-day trial of 5,000 credits and an FAQ figure of 1,000 credits, so this table does not treat either as a renewing free plan. Neither column is a ranking.",
+    lede: "ScraperAPI sells a scraping API billed in credits. Bright Data sells proxies and several scraping APIs. Its free-tier page describes 5,000 monthly credits that can be spent across those products, with extra checks before proxy use.",
+    verdict: "Read Bright Data’s column when you need the monthly credit pool its free-tier page describes: 5,000 credits, renewing on the first of the month, usable on its APIs and, after verification, on proxies. Read ScraperAPI’s column when you want one scraping API sold as monthly credit plans. ScraperAPI’s pricing page states both a 7-day trial of 5,000 credits and an FAQ figure of 1,000 credits, so this table does not treat either as a renewing free plan. Neither column is a ranking.",
   },
   {
     slug: "scraperapi-vs-zenrows",

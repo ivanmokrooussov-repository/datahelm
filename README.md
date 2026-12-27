@@ -1,14 +1,20 @@
 # DataHelm
 
-DataHelm is a static website: free tools for CSV, JSON, and the small jobs around a scrape, plus a directory of scraping, proxy, and data-pipeline products. After you build it, the site is a folder of plain files. There is no server to run and no accounts. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
+DataHelm is live at [https://data.helmhubtools.com](https://data.helmhubtools.com). It is a free static website: browser tools for CSV, JSON, and the small jobs around a scrape, plus a directory of scraping, proxy, and data-pipeline products.
 
-The tools run in the browser. Nothing you paste is uploaded. If a tool cannot read the text, it says so. It does not invent a result.
+Visitors can:
+
+- Convert CSV, JSON, YAML, and XML in the browser, without uploading the file.
+- Clean a messy CSV, split a column, sort lines, and pull a table out of pasted HTML.
+- Test a robots.txt file, build or read a sitemap, strip tracking parameters from URLs, and estimate scrape time and credit cost from numbers they type.
+- Read plain-language guides on scraping, proxies, CSV files, and pipelines.
+- Compare directory products on free-plan, pricing-model, and starting-price facts copied from each vendor’s own pages.
+
+The tools run in the browser. Nothing you paste is uploaded. If a tool cannot read the text, it says so. It does not invent a result. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
 The directory facts live in `src/data/products.ts`. If a fact was not on the vendor's page, the file says `unknown`. It does not guess, and it does not store ratings. A starting price is copied only when the official pricing page showed one, into `starting_price`, with no dollar sign in the file.
 
-This repository is not deployed. The site is meant to be published later at [https://datahelm.pages.dev](https://datahelm.pages.dev) by uploading the `dist` folder. Nothing in this repo turns publishing on.
-
-[IndexHelm](https://indexhelm.pages.dev) is the sister directory of AI software. DataHelm does not copy that catalog. It links there when a broader list is the right next step.
+[IndexHelm](https://index.helmhubtools.com) is the sister directory of AI software. DataHelm does not copy that catalog. It links there when a broader list is the right next step.
 
 ## Update a product
 
@@ -48,6 +54,16 @@ The visit link for that product then uses your URL, shows a small “affiliate�
 
 No tool from the planned list was dropped. A button that fetches another site's robots.txt or sitemap was not added. Browsers block that read, and this site does not run a proxy. You paste the file instead. The query tool is JMESPath, using a small library, rather than a partial JSONPath dialect.
 
+## IndexNow
+
+The key file is `public/124490f06e19182b89a084390bee1214.txt`. After a deploy, you can submit the sitemap URLs with:
+
+```bash
+node scripts/submit-indexnow.mjs
+```
+
+Do not run that script from CI. The live key URL is `https://data.helmhubtools.com/124490f06e19182b89a084390bee1214.txt`.
+
 ## The folders
 
 - `src/pages` — the pages a visitor opens.
@@ -55,7 +71,8 @@ No tool from the planned list was dropped. A button that fetches another site's 
 - `src/lib` — the rules: categories, guides, comparisons, and the tool logic.
 - `src/data/products.ts` — the directory facts.
 - `src/config.ts` — the site name, the public address, the share image path, the contact link, and `affiliateLinks`.
-- `public` — the icon, the share image, `robots.txt`, and the extra response headers.
+- `public` — the icon, the share image, `robots.txt`, the IndexNow key, and the extra response headers.
+- `scripts/submit-indexnow.mjs` — submits sitemap URLs to IndexNow. Run it by hand after a deploy.
 
 ## Build
 
@@ -75,26 +92,20 @@ npm run preview
 
 `npm run dev` is only for editing on your own computer.
 
-The build writes `sitemap-index.xml` and a copy at `sitemap.xml`, so both addresses answer.
+The build writes `sitemap-index.xml` and a copy at `sitemap.xml`, so both addresses answer. It also writes `llms.txt`.
 
 ## Cloudflare Pages
 
-Do not connect this repository to Git. When you are ready to publish, deploy by **Direct Upload**:
+The public site is [https://data.helmhubtools.com](https://data.helmhubtools.com). The old `datahelm.pages.dev` address redirects there.
+
+When you publish, deploy by **Direct Upload** or connect the Git repository:
 
 1. Install Node.js 22.
 2. In this folder, run `npm install`, then `npm run build`.
-3. In the Cloudflare dashboard, create or open a Pages project (the intended name is `datahelm`).
-4. Upload the **contents** of the `dist` folder (Direct Upload).
+3. Upload the **contents** of the `dist` folder, or set the build command to `npm run build` and the output directory to `dist`.
+4. Node.js version: 22 (also recorded in `.node-version`).
 5. Leave environment variables empty. The site does not use any.
 6. Cloudflare Web Analytics is already included from `src/layouts/Base.astro`. It sets no cookies and does not track visitors across sites. Do not add a second analytics snippet.
-
-There is no build command and no output-directory setting on Cloudflare’s side when you use Direct Upload. The output directory on your computer is `dist`.
-
-If you later connect the Git repository instead of uploading by hand, the settings are:
-
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Node.js version: 22 (also recorded in `.node-version`)
 
 The public address is set in two places. If you use a different domain, change both, then build and upload again:
 
@@ -103,4 +114,4 @@ The public address is set in two places. If you use a different domain, change b
 
 The share image path is `ogImagePath` in `src/config.ts`. The layout is the only template that prints it.
 
-Contact already points at `https://mokrooussov.gumroad.com`. Change `contactUrl` in `src/config.ts` if that address changes.
+Contact is `hello@helmhubtools.com` and `https://mokrooussov.gumroad.com`. Change `contactEmail` or `contactUrl` in `src/config.ts` if those addresses change.

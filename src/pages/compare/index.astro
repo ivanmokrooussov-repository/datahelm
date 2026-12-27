@@ -3,8 +3,26 @@ import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { comparisons } from "../../lib/comparisons";
 import { requireProduct } from "../../lib/products";
+import { breadcrumbJsonLd, collectionPageJsonLd, itemListJsonLd } from "../../lib/schema";
 ---
-<Base title={`Compare | ${siteName}`} description="Side-by-side pages for scraping, proxy, and pipeline products. Each table is the vendors' own pages. No winner is picked.">
+<Base
+  title={`Compare | ${siteName}`}
+  description="Side-by-side pages for scraping, proxy, and pipeline products. Each table is the vendors' own pages. No winner is picked."
+  jsonLd={[
+    collectionPageJsonLd({ name: "Compare", description: "Side-by-side vendor pages.", path: "/compare/" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Compare", path: "/compare/" }]),
+    itemListJsonLd({
+      name: "DataHelm comparisons",
+      description: "Comparison pages.",
+      path: "/compare/",
+      items: comparisons.map((pair) => {
+        const left = requireProduct(pair.left);
+        const right = requireProduct(pair.right);
+        return { name: `${left.name} vs ${right.name}`, path: `/compare/${pair.slug}/` };
+      }),
+    }),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare</span></nav>
   <h1>Compare</h1>
   <p class="lede">Each page opens with a short verdict, then puts two vendors' own facts in one table dated Checked December 2026. It does not pick a winner.</p>

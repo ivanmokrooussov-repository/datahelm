@@ -2,18 +2,28 @@
 import Base from "../../layouts/Base.astro";
 import { siteName } from "../../config";
 import { roundups } from "../../lib/roundups";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return roundups.map((roundup) => ({ params: { slug: roundup.slug }, props: { roundup } }));
 }
 const { roundup } = Astro.props;
 const external = (href: string) => href.startsWith("http");
 ---
-<Base title={roundup.title} description={roundup.description} wide>
+<Base
+  title={roundup.title}
+  description={roundup.description}
+  wide
+  jsonLd={[
+    articleJsonLd({ headline: roundup.h1, description: roundup.description, path: `/roundups/${roundup.slug}/`, dateModified: "2026-12-19" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Roundups", path: "/roundups/" }, { name: roundup.h1, path: `/roundups/${roundup.slug}/` }]),
+  ]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/roundups/">Roundups</a> / <span>{roundup.h1}</span></nav>
   <h1>{roundup.h1}</h1>
   <p class="verdict"><strong>Verdict.</strong> {roundup.verdict}</p>
   <p class="lede">{roundup.lede}</p>
-  <div class="table-scroll">
+  <p class="table-hint small">Swipe sideways to see every column.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={roundup.h1}>
     <table class="tools">
       <caption>{roundup.checkedLabel}</caption>
       <thead>

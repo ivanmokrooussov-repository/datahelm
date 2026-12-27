@@ -1,7 +1,5 @@
 import type { Product } from "../lib/types.ts";
 
-const checked = "2026-12-07";
-
 export const products: Product[] = [
   {
     id: "airbyte",
@@ -14,7 +12,7 @@ export const products: Product[] = [
     pricing_model: "Cloud Standard is usage-based. Pro and Enterprise Flex are priced by capacity, called Data Workers.",
     open_source: "yes",
     repo_url: "https://github.com/airbytehq/airbyte",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://airbyte.com/pricing"],
     starting_price: {
       summary: "USD 20 a month",
@@ -33,11 +31,11 @@ export const products: Product[] = [
     pricing_model: "Monthly plans with prepaid platform usage. Paid plans can add pay-as-you-go on top. Actors are priced per event or per platform usage.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://apify.com/pricing"],
     starting_price: {
       summary: "USD 19 a month",
-      detail: "Starter plan, or USD 17 a month billed annually. Includes USD 19 of platform usage.",
+      detail: "Starter plan. Includes USD 19 of platform usage. The 27 December reading of the monthly view did not reprint an annual figure, so none is copied.",
       source_url: "https://apify.com/pricing",
     },
   },
@@ -48,11 +46,11 @@ export const products: Product[] = [
     official_url: "https://brightdata.com/",
     description: "Sells proxy networks and scraping products, including a web scraper API, a browser API, and unlocker and search APIs.",
     free_tier: "yes",
-    free_note: "The free-tier doc says every new account gets 5,000 credits a month, renewing on the first of the month, with no credit card, for Web Unlocker API, SERP API, Web Scraper API, Scraper Studio, and Browser API. Unused credits do not roll over. Proxy products are not in that allowance. New accounts get a separate one-time USD 2 proxy trial credit for 7 days, plus USD 5 more for 30 days after a payment method is added for verification.",
+    free_note: "The free-tier doc and the pricing page say every new account gets 5,000 credits a month, renewing on the first of the month. Unused credits do not roll over. The pricing page says no credit card is required to start. The free-tier doc says the credits can be spent on Fetch API, Browser API, Scraper API, SERP API, Datasets API, proxies, Web Unlocker API, and Scraper Studio. Proxies and the Web Unlocker API need a verified business email and a payment method for verification. Residential proxies also need KYC approval. The earlier 7 December reading that proxies were outside the allowance is no longer what those pages say.",
     pricing_model: "A pre-paid wallet. After the free credits, usage is charged at pay-as-you-go rates. The docs say usage does not stop on its own when the free credits run out.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: [
       "https://docs.brightdata.com/general/account/billing-and-pricing/free-tier",
       "https://brightdata.com/pricing",
@@ -69,7 +67,7 @@ export const products: Product[] = [
     pricing_model: "Monthly units, with overage on paid plans. Yearly billing is discounted.",
     open_source: "yes",
     repo_url: "https://github.com/browserless/browserless",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.browserless.io/pricing"],
     starting_price: {
       summary: "USD 25 a month, billed annually",
@@ -88,7 +86,7 @@ export const products: Product[] = [
     pricing_model: "Pay as you go on a falling rate card, or an optional monthly credit block. JavaScript rendering doubles a request.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://crawlbase.com/pricing"],
     starting_price: {
       summary: "USD 99 a month",
@@ -107,7 +105,7 @@ export const products: Product[] = [
     pricing_model: "Developer is free. Starter is per developer seat, plus successful models over the included amount. Enterprise is custom.",
     open_source: "yes",
     repo_url: "https://github.com/dbt-labs/dbt-core",
-    date_verified: checked,
+    date_verified: "2026-12-07",
     source_urls: ["https://www.getdbt.com/pricing", "https://github.com/dbt-labs/dbt-core/blob/main/LICENSE"],
     starting_price: {
       summary: "USD 100 per user a month",
@@ -126,7 +124,7 @@ export const products: Product[] = [
     pricing_model: "Residential proxies are sold by the gigabyte, as a monthly block or pay as you go.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://decodo.com/pricing"],
     starting_price: {
       summary: "USD 11.25 a month",
@@ -145,7 +143,7 @@ export const products: Product[] = [
     pricing_model: "Monthly credits. Paid plans bill overage per credit. Extracting one page is 1 credit on the credit table.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.diffbot.com/pricing/"],
     starting_price: {
       summary: "USD 299 a month",
@@ -160,15 +158,15 @@ export const products: Product[] = [
     official_url: "https://www.firecrawl.dev/",
     description: "An API for scraping and searching pages. Searches and scrapes share one credit balance.",
     free_tier: "yes",
-    free_note: "The Free plan includes 1,000 credits a month, which the page says covers about 1,000 pages, and no credit card. Concurrency is 2. Pay-as-you-go extra credits are not available on Free. A scrape with no result is not charged. A page that comes back as 403 or 404 still costs 1 credit.",
-    pricing_model: "Monthly credits. Paid plans can add credits in USD 5 steps, up to a cap you set.",
+    free_note: "The Free plan includes 1,000 credits a month, which the page says covers about 1,000 pages or 500 searches, and no credit card. Concurrency is 2. The pricing page dated 21 December 2026 says pay-as-you-go extra credits are available on Free for an account with a single team, in USD 5 steps of 2,500 credits. A scrape that returns no result is not charged. A page the target site answers with 401, 403, or 429 is not charged. A page that responds with another error status, such as 404 or 500, is still returned and costs 1 credit.",
+    pricing_model: "Monthly credits. Paid plans, and Free for a single-team account, can add credits in USD 5 steps, up to a cap you set.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.firecrawl.dev/pricing"],
     starting_price: {
       summary: "USD 19 a month",
-      detail: "Hobby plan, with 5,000 credits a month, or USD 16 a month billed annually.",
+      detail: "Hobby plan, with 15,000 credits a month, or USD 16 a month billed annually.",
       source_url: "https://www.firecrawl.dev/pricing",
     },
   },
@@ -183,7 +181,7 @@ export const products: Product[] = [
     pricing_model: "Usage-based, by monthly active rows, plus a plan level. Transformations are priced by successful model runs after the included 5,000.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.fivetran.com/pricing"],
   },
   {
@@ -197,7 +195,7 @@ export const products: Product[] = [
     pricing_model: "Residential proxies are priced per gigabyte, as a subscription or pay as you go. There is no monthly minimum on the pay-as-you-go description.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://iproyal.com/pricing/residential-proxies/", "https://iproyal.com/other-proxies/trial-proxies/"],
     starting_price: {
       summary: "USD 7 a GB",
@@ -212,12 +210,17 @@ export const products: Product[] = [
     official_url: "https://www.make.com/",
     description: "A no-code product for automations, called scenarios, that pass data between apps.",
     free_tier: "yes",
-    free_note: "The pricing FAQ says the Free plan has 1,000 credits a month, which equals 1 MB of data storage and 1 data store. Most actions use 1 credit. Credits expire at the end of the term. The page did not show a paid starting price in the text we could read, so none is copied.",
+    free_note: "The pricing page says the Free plan has 1,000 credits a month. The FAQ says that equals 1 MB of data storage and 1 data store. Most actions use 1 credit. Credits expire at the end of the term.",
     pricing_model: "Credits. One credit is usually one module action. Paid plans can buy extra credits.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.make.com/en/pricing"],
+    starting_price: {
+      summary: "USD 12 a month",
+      detail: "Core plan on monthly billing. The page showed a Save 25% annual option beside the paid plans.",
+      source_url: "https://www.make.com/en/pricing",
+    },
   },
   {
     id: "meltano",
@@ -230,7 +233,7 @@ export const products: Product[] = [
     pricing_model: "Open is free to run yourself. Cloud is priced on compute hours, not rows.",
     open_source: "yes",
     repo_url: "https://github.com/meltano/meltano",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://docs.meltano.com/", "https://meltano.com/meltano-open-vs-cloud"],
   },
   {
@@ -244,7 +247,7 @@ export const products: Product[] = [
     pricing_model: "Cloud plans are priced by monthly workflow executions. You are not charged per step.",
     open_source: "not_stated",
     repo_url: "https://github.com/n8n-io/n8n",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://n8n.io/pricing/"],
     starting_price: {
       summary: "EUR 20 a month, billed annually",
@@ -263,7 +266,7 @@ export const products: Product[] = [
     pricing_model: "A free plan, then monthly plans. Some templates and proxies are billed from a credit balance.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.octoparse.com/pricing"],
     starting_price: {
       summary: "USD 19 a month",
@@ -278,11 +281,11 @@ export const products: Product[] = [
     official_url: "https://oxylabs.io/",
     description: "Sells residential, mobile, ISP, and datacenter proxies, plus scrape and search APIs, on one subscription.",
     free_tier: "trial_only",
-    free_note: "The pricing page lists paid plans and does not describe a free plan. A separate page says new users get USD 5 in welcome credits, no credit card, for any proxy type, and that those credits do not expire. Another page says a free trial can be requested by email and is subject to approval.",
+    free_note: "The pricing page lists paid plans and does not describe a free plan. The free-proxies page says you can request a free trial, that no credit card is required, and that free trials are subject to approval. The USD 5 welcome-credit sentence recorded on 7 December 2026 was not on the pages opened on 27 December 2026, so it is not repeated.",
     pricing_model: "Monthly plans that fund a credit balance. Residential proxies are also shown per GB. Web API results are priced per thousand.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://oxylabs.io/pricing", "https://oxylabs.io/products/free-proxies"],
     starting_price: {
       summary: "USD 15 a month",
@@ -297,11 +300,11 @@ export const products: Product[] = [
     official_url: "https://www.parsehub.com/",
     description: "A desktop app for building a scraping project per site. The help center describes a free plan and paid plans.",
     free_tier: "yes",
-    free_note: "A help article updated on 18 June 2024 says the free plan includes up to 5 projects, and that paid plans add speed, pages, IP rotation, and scheduling. A pagination article says the free tier allows a maximum of 200 pages per run. The live pricing page did not render on the check date, so no current price is copied. The 2024 article's paid price is not treated as current.",
+    free_note: "A help article updated on 18 June 2024 says the free plan includes up to 5 projects, and that paid plans add speed, pages, IP rotation, and scheduling. A pagination article says the free tier allows a maximum of 200 pages per run. The live pricing page did not render on 7 December 2026 or on 27 December 2026, so no current price is copied. The 2024 article's paid price is not treated as current.",
     pricing_model: "A free plan and paid plans. Current paid prices were not readable on the check date.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-07",
     source_urls: [
       "https://www.parsehub.com/",
       "https://help.parsehub.com/hc/en-us/articles/360006322493-Pricing-of-Paid-Plans",
@@ -315,11 +318,11 @@ export const products: Product[] = [
     official_url: "https://pipedream.com/",
     description: "An integration product for connecting APIs. The free workspace is for building. Production is a paid plan.",
     free_tier: "yes",
-    free_note: "The pricing page says Free is USD 0 and needs no credit card. It includes every feature in development, 3,000+ connectors, and unlimited team members. Production is not included. The docs also say free workspaces have a daily credit limit, but they do not print the number.",
+    free_note: "The pricing page says Free is USD 0 and needs no credit card. It includes every feature in development, 3,000+ connectors, and unlimited team members. Production is not included. The pricing docs say a free workspace can build and test with up to 10 external users.",
     pricing_model: "Free to build. Paid plans add production, included users, and usage credits.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://pipedream.com/pricing", "https://pipedream.com/docs/pricing"],
     starting_price: {
       summary: "USD 99 a month, billed annually",
@@ -338,7 +341,7 @@ export const products: Product[] = [
     pricing_model: "Monthly credit plans. A standard page is 1 credit. The FAQ says Amazon is 5, Google and Bing are 25, and LinkedIn is 30. Failed requests are not described as the only thing you pay for: successful requests are billed, and harder sites cost more credits.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.scraperapi.com/pricing/"],
     starting_price: {
       summary: "USD 49 a month",
@@ -357,7 +360,7 @@ export const products: Product[] = [
     pricing_model: "Monthly API credits that do not roll over. You pay for successful requests. Heavier settings cost more credits.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: [
       "https://www.scrapingbee.com/pricing/",
       "https://help.scrapingbee.com/en/article/available-plans-explained-kbinm/",
@@ -365,7 +368,7 @@ export const products: Product[] = [
     ],
     starting_price: {
       summary: "USD 19 a month",
-      detail: "Hobby plan, with 75,000 API credits and 25 concurrent requests.",
+      detail: "Hobby plan, with 100,000 API credits and 25 concurrent requests.",
       source_url: "https://www.scrapingbee.com/pricing/",
     },
   },
@@ -380,7 +383,7 @@ export const products: Product[] = [
     pricing_model: "A monthly plan price plus network usage by tier. One credit is described as about USD 1 of usage, as a pricing reference, not cash.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://soax.com/pricing"],
     starting_price: {
       summary: "USD 200 a month",
@@ -399,7 +402,7 @@ export const products: Product[] = [
     pricing_model: "Proxy-server plans are priced per proxy per month. Rotating residential is priced per GB. Static residential (ISP) is priced per proxy.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.webshare.io/pricing"],
     starting_price: {
       summary: "USD 2.99 a month",
@@ -418,7 +421,7 @@ export const products: Product[] = [
     pricing_model: "A plan level plus a monthly task tier. Most actions use 1 task. Paid plans can turn on pay-per-task billing past the allowance.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://zapier.com/pricing"],
     starting_price: {
       summary: "USD 19.99 a month, billed annually",
@@ -437,7 +440,7 @@ export const products: Product[] = [
     pricing_model: "Monthly credits. Paid plans can buy top-up credits. Residential bandwidth and browser time draw from the same balance.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.zenrows.com/pricing"],
     starting_price: {
       summary: "USD 16 a month",
@@ -456,7 +459,7 @@ export const products: Product[] = [
     pricing_model: "The API is priced per thousand successful responses, with lower rates at a higher monthly commitment. Scrapy Cloud Professional is priced per unit.",
     open_source: "not_stated",
     repo_url: "",
-    date_verified: checked,
+    date_verified: "2026-12-27",
     source_urls: ["https://www.zyte.com/pricing/"],
     starting_price: {
       summary: "USD 9 a unit a month",

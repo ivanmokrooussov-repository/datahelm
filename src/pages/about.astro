@@ -1,22 +1,31 @@
 ---
 import Base from "../layouts/Base.astro";
 import BrandBlock from "../components/BrandBlock.astro";
-import { affiliateDisclosure, contactUrl, siteName, siteUrl, sites } from "../config";
+import ShareLink from "../components/ShareLink.astro";
+import { affiliateDisclosure, contactEmail, contactUrl, siteName, siteUrl, sites } from "../config";
 import { brandDescription, brandJsonLd } from "../lib/brand";
 import { categories } from "../lib/categories";
 import { guides } from "../lib/guides";
 import { sortedProducts } from "../lib/products";
+import { breadcrumbJsonLd } from "../lib/schema";
 import { tools } from "../lib/tools";
 const dates = [...new Set(sortedProducts.map((product) => product.date_verified))].sort();
 ---
-<Base title={`About ${siteName} (${new URL(siteUrl).host})`} description={brandDescription()} jsonLd={brandJsonLd()}>
+<Base
+  title={`About ${siteName} (${new URL(siteUrl).host})`}
+  description={brandDescription()}
+  jsonLd={[...brandJsonLd(), breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])]}
+>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
   <h1>About {siteName}</h1>
   <BrandBlock />
   <p class="lede">{siteName} is a static site: {tools.length} tools that run in the browser, {guides.length} short guides, and a directory of {sortedProducts.length} products in {categories.length} categories. There is no account and no database.</p>
+  <p>Ivan publishes it. The site is part of the Helm Hub family of free websites.</p>
   <p>The tools do not upload what you paste. A converter that cannot read the text says so. It does not fill the gap with a made-up file.</p>
   <p>Directory facts were copied from each vendor's own pages on {dates.join(", ")}. When a page did not say, the row says unknown. A starting price is copied only when that vendor's pricing page showed one. Tables are alphabetical. No vendor pays to be listed or to move up.</p>
   <p><a href={sites.indexHelm} rel="noopener" target="_blank">IndexHelm</a> is the sister directory of AI software. It already mentions some scraping products. {siteName} does not repeat that catalog. It is the place for the working tools and the practical notes, and it links back when a broader list is the better next step.</p>
+  <h2>How facts are gathered</h2>
+  <p>A directory fact is copied only when it was on the vendor’s own page on the date shown. The methodology page explains what is copied, what is refused, and how a correction is handled. <a href="/methodology/">Read the methodology</a>.</p>
   <h2>Related sites</h2>
   <ul class="links">
     <li><a href={sites.helmHub} rel="noopener" target="_blank">HelmHub</a>, the front door for these sites.</li>
@@ -28,8 +37,9 @@ const dates = [...new Set(sortedProducts.map((product) => product.date_verified)
     <li><a href={sites.aiModelReviewHub} rel="noopener" target="_blank">AI Model &amp; Tool Review Hub</a>, longer notes on models.</li>
     <li><a href={sites.x} rel="noopener" target="_blank">X</a>.</li>
   </ul>
-  <h2>Corrections</h2>
-  <p>If a fact is wrong, send the official page that shows the current fact through <a href={contactUrl} rel="noopener" target="_blank">our publisher page</a>. The row is updated only after that page is checked again.</p>
+  <h2>Corrections and contact</h2>
+  <p>If a fact is wrong, send the official page that shows the current fact to <a href={`mailto:${contactEmail}`}>{contactEmail}</a> or through <a href={contactUrl} rel="noopener" target="_blank">the publisher page</a>. The row is updated only after that page is checked again.</p>
   <p>{affiliateDisclosure} Current links are listed on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page. A product with no entry there keeps the vendor's own site.</p>
   <p>{siteName} is not affiliated with the companies in the directory. Their names appear because the directory describes their products.</p>
+  <ShareLink />
 </Base>

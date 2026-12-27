@@ -1,11 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Visit from "../../components/Visit.astro";
-import { affiliateDisclosure, siteUrl } from "../../config";
+import { affiliateDisclosure } from "../../config";
 import { comparisonCheckedLabel, comparisons } from "../../lib/comparisons";
 import { FREE_LABEL, OSS_LABEL, longDate, sourceLabel } from "../../lib/format";
 import { anyAffiliate } from "../../lib/links";
 import { requireProduct } from "../../lib/products";
+import { articleJsonLd, breadcrumbJsonLd } from "../../lib/schema";
 export function getStaticPaths() {
   return comparisons.map((pair) => ({ params: { slug: pair.slug }, props: { pair } }));
 }
@@ -27,7 +28,10 @@ const rows: [string, string, string][] = [
   title={`${left.name} vs ${right.name} | DataHelm`}
   description={pair.description}
   wide
-  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: `${left.name} vs ${right.name}`, description: pair.description, dateModified: [left.date_verified, right.date_verified].sort().at(-1), mainEntityOfPage: new URL(`/compare/${pair.slug}/`, siteUrl).href }}
+  jsonLd={[
+    articleJsonLd({ headline: `${left.name} vs ${right.name}`, description: pair.description, path: `/compare/${pair.slug}/`, dateModified: [left.date_verified, right.date_verified].sort().at(-1) ?? "2026-12-27" }),
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Compare", path: "/compare/" }, { name: `${left.name} vs ${right.name}`, path: `/compare/${pair.slug}/` }]),
+  ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/compare/">Compare</a> / <span>{left.name} vs {right.name}</span></nav>
   <h1>{left.name} vs {right.name}</h1>
@@ -35,7 +39,8 @@ const rows: [string, string, string][] = [
   {pair.verdict && <p class="lede">{pair.lede}</p>}
   <p>The table is only what those pages showed. A starting price appears only when that provider's pricing page listed one. Each Last checked cell is the day that vendor's page was read.</p>
   {anyAffiliate(both) && <p class="aff-note">{affiliateDisclosure}</p>}
-  <div class="table-scroll">
+  <p class="table-hint small">Swipe sideways to see every column.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={`${left.name} vs ${right.name}`}>
     <table class="tools">
       <caption>{comparisonCheckedLabel}</caption>
       <thead><tr><th></th><th>{left.name}</th><th>{right.name}</th></tr></thead>
