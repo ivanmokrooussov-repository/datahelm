@@ -17,7 +17,8 @@ import { relFor, visitLink } from "../src/lib/links.ts";
 import { sortedProducts } from "../src/lib/products.ts";
 import { tools } from "../src/lib/tools.ts";
 import { comparisonCheckedLabel, comparisons } from "../src/lib/comparisons.ts";
-import { brandAlternateName, brandJsonLd, brandSameAs, siteCounts } from "../src/lib/brand.ts";
+import { aboutIdentity, brandAlternateName, brandJsonLd, brandSameAs, siteCounts } from "../src/lib/brand.ts";
+import { csvCleanerDemo, csvCleanerDemoJsonLd } from "../src/lib/csv-cleaner-demo.ts";
 import { sites } from "../src/config.ts";
 import { roundupCheckedLabel, roundups } from "../src/lib/roundups.ts";
 import { requireToolPage, toolJsonLd, toolPages } from "../src/lib/tool-answers.ts";
@@ -222,6 +223,31 @@ test("brand identity distinguishes this site and only reuses the existing X prof
   }
   assert.equal(blocks[0]["@type"], "Organization");
   assert.equal(blocks[1]["@type"], "WebSite");
+  assert.match(aboutIdentity, /CSV, JSON, YAML and XML/);
+  assert.match(aboutIdentity, /data\.helmhubtools\.com/);
+  assert.match(aboutIdentity, /Helm Hub family/);
+  assert.match(aboutIdentity, /Ivan publishes it/);
+  assert.match(aboutIdentity, /datahelm\.dev/);
+  assert.match(aboutIdentity, /datahelm\.com\.au/);
+});
+
+test("csv cleaner demo video metadata stays truthful and local", () => {
+  const video = readFileSync(new URL("../public/videos/datahelm-csv-cleaner-demo.mp4", import.meta.url));
+  const poster = readFileSync(new URL("../public/videos/datahelm-csv-cleaner-demo.jpg", import.meta.url));
+  assert.ok(video.length > 100_000);
+  assert.ok(poster.length > 10_000);
+  assert.equal(csvCleanerDemo.uploadDate, "2026-12-27");
+  assert.equal(csvCleanerDemo.videoPath, "/videos/datahelm-csv-cleaner-demo.mp4");
+  assert.equal(csvCleanerDemo.posterPath, "/videos/datahelm-csv-cleaner-demo.jpg");
+  const block = csvCleanerDemoJsonLd();
+  assert.equal(block["@type"], "VideoObject");
+  assert.equal(block.name, csvCleanerDemo.heading);
+  assert.equal(block.description, csvCleanerDemo.summary);
+  assert.equal(block.thumbnailUrl, "https://data.helmhubtools.com/videos/datahelm-csv-cleaner-demo.jpg");
+  assert.equal(block.uploadDate, "2026-12-27");
+  assert.equal(block.contentUrl, "https://data.helmhubtools.com/videos/datahelm-csv-cleaner-demo.mp4");
+  assert.equal(block.embedUrl, "https://data.helmhubtools.com/tools/csv-cleaner/");
+  assert.equal(JSON.stringify(block).includes("pages.dev"), false);
 });
 
 test("tool answer pages and roundups are quotable and their JSON-LD parses", () => {

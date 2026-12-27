@@ -32,6 +32,10 @@ export const brandLookalikes =
 
 export const brandDistinction = `This site is data.helmhubtools.com, and it is part of the Helm Hub family. ${brandLookalikes}`;
 
+/** About-page identity. Facts about this site are already stated elsewhere on DataHelm. */
+export const aboutIdentity =
+  "This DataHelm is the free browser-based CSV, JSON, YAML and XML tools site at data.helmhubtools.com. Ivan publishes it, and it is part of the Helm Hub family. It is not affiliated with other projects that use the same name, such as the Laravel crawler package at datahelm.dev or the company at datahelm.com.au.";
+
 export function brandDescription(counts = siteCounts()): string {
   return `${brandSentence(counts)} ${brandDistinction}`;
 }
