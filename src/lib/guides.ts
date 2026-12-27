@@ -135,7 +135,7 @@ export const guides: Guide[] = [
       {
         h: "Worked example: 50,000 pages",
         p: [
-          "Open the scrape calculator. Type 50,000 pages, 1 request per page, and 2 requests per second. The time is 50,000 divided by 2, which is 25,000 seconds, about 6.9 hours. Credits and price are numbers you type from the vendor page. If a standard page costs 1 credit and you type a price of USD 0.001 per credit, 50,000 credits cost USD 50. Harder pages can cost more than one credit. The calculator does not look up a vendor rate.",
+          "Open the scrape calculator. Type 50000 in Pages, 1 in Requests per page, and 2 in Requests per second. The time is 50,000 divided by 2, which is 25,000 seconds, about 6.9 hours. Credits you expect to spend and Price you pay per credit are numbers you type from the vendor page. If a standard page costs 1 credit and you type 50000 credits and a price of 0.001, the cost is 50. Harder pages can cost more than one credit. The calculator does not look up a vendor rate.",
         ],
       },
       {
@@ -198,7 +198,7 @@ export const guides: Guide[] = [
       {
         h: "Direct answer",
         p: [
-          "Paste a few dozen rows into the CSV cleaner. If every row is one cell, change the delimiter from comma to semicolon or tab and look again. If a name contains a comma, that field must be wrapped in quotes. Then trim spaces and drop duplicate rows. The cleaner writes quotes back when a field contains the delimiter.",
+          "Paste a few dozen rows into the CSV cleaner. If every row is one cell, set “Delimiter in the paste” to a semicolon or a tab and look again. If a name contains a comma, that field must be wrapped in quotes. Then turn on “Trim spaces around each cell” and “Remove duplicate rows”. The cleaner writes quotes back when a field contains the delimiter. It has no header control: the first row stays a normal row.",
         ],
       },
       {
@@ -216,9 +216,10 @@ export const guides: Guide[] = [
         h: "What to do with that paste",
         ol: [
           "Open the CSV cleaner and paste those three lines.",
-          "Set the delimiter to a semicolon.",
-          "Leave “first row is headers” as the cleaner’s table shows it. You should see two columns, name and city.",
-          "If you then need JSON, send the cleaned comma CSV to the CSV to JSON tool.",
+          "Set “Delimiter in the paste” to a semicolon.",
+          "Set “Delimiter to write” to a comma if you want a comma CSV. Leave it as a semicolon if you want to keep that delimiter.",
+          "Run it. The cleaner has no “first row is headers” control. The first row stays in the table as a normal row. You should see two columns, with name and city on the first row, then Ada and Paris, then Lin and Lima.",
+          "If you then need JSON, paste the cleaned CSV into CSV to JSON and turn on “First row is the field names”.",
         ],
       },
       {
@@ -230,8 +231,8 @@ export const guides: Guide[] = [
       {
         h: "The usual mess",
         ol: [
-          "Spaces around values. Turn on trim.",
-          "The same row twice. Turn on de-duplication. It compares the whole row after trimming.",
+          "Spaces around values. Turn on “Trim spaces around each cell”.",
+          "The same row twice. Turn on “Remove duplicate rows”. It compares the whole row after trimming.",
           "A comma inside a name. The field should be wrapped in quotes. The cleaner writes those quotes back when you export.",
           "A line break inside a quoted field. That is valid CSV. If a quote was never closed, the page says so instead of guessing.",
         ],
@@ -239,7 +240,7 @@ export const guides: Guide[] = [
       {
         h: "Then split a Full Name column",
         p: [
-          "A “Full Name” column such as Ada Lovelace can be split on a space into first and last name. Use the column tool after the file parses. Column 1 means the first column, not zero. A name with two spaces, or a single name with no space, needs a look before you trust the split.",
+          "A “Full Name” column such as Ada Lovelace can be split on a space into first and last name. Use the column tool after the file parses. Turn on “First row is headers” if you want to name the column. Column 1 means the first column, not zero. The splitter always splits on every space, so a middle name becomes an extra column. A single name with no space leaves the second piece empty.",
         ],
       },
     ],
@@ -456,7 +457,7 @@ export const guides: Guide[] = [
       {
         h: "Direct answer",
         p: [
-          "Open the column splitter, paste the CSV, turn on headers, choose the Full Name column, and split on a space. The tool writes first and last name columns. It runs in the browser. The file is not uploaded.",
+          "Open the column splitter and merger, paste the CSV, turn on “First row is headers”, choose Split one column, set the column to full_name, and set “Split on, or join with” to a single space. The tool writes one new column for each piece. It always splits on every space. It runs in the browser. The file is not uploaded.",
         ],
       },
       {
@@ -474,8 +475,8 @@ export const guides: Guide[] = [
         h: "Steps",
         ol: [
           "Open the column splitter and merger.",
-          "Paste the CSV. Leave the delimiter as a comma. Turn on “First row is headers”.",
-          "Choose Split one column. Set the column to full_name. Set the separator to a single space.",
+          "Paste the CSV. Leave “CSV delimiter” as a comma. Turn on “First row is headers”.",
+          "Set Job to “Split one column”. Set “Column to split (name or number)” to full_name. Set “Split on, or join with” to a single space.",
           "Run it. You should get full_name_1 and full_name_2, with Ada and Lovelace on the first data row.",
           "Rename those columns in a spreadsheet if you need First name and Last name.",
         ],
@@ -483,8 +484,9 @@ export const guides: Guide[] = [
       {
         h: "When the split is wrong",
         ul: [
-          "A single name with no space stays in the first new column, and the second is empty.",
-          "A name with two spaces, such as a middle name, becomes more than two pieces if you split on every space. Split once, or clean the column first.",
+          "A single name with no space stays in the first new column, and the later pieces are empty.",
+          "The splitter has no split-once option. It always splits on every space. John Ronald Tolkien becomes three columns: John, Ronald, and Tolkien.",
+          "To keep a middle name with the last name, paste the split result back into the same tool, set Job to “Merge columns”, list the extra pieces such as full_name_2, full_name_3, set “Split on, or join with” to a space, and name the merged column last_name. The merger drops those source columns and writes the joined value at the end. A row with an empty extra piece can pick up a trailing space, so check the result. Or rejoin the extra pieces in a spreadsheet.",
           "A comma inside a quoted name is fine. A missing quote is not. Clean the CSV first if the table looks wrong.",
         ],
       },

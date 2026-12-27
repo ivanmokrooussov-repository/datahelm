@@ -17,7 +17,7 @@ function latest(dates: string[]): string {
 export function lastmodForPath(pathname: string): string {
   const path = pathname.endsWith("/") || pathname.endsWith(".xml") ? pathname : `${pathname}/`;
   const productMatch = /^\/(?:services|alternatives)\/([^/]+)\/$/.exec(path);
-  if (productMatch) return productDates.get(productMatch[1]) ?? siteRevised;
+  if (productMatch) return latest([productDates.get(productMatch[1]) ?? siteRevised, siteRevised]);
 
   const compareMatch = /^\/compare\/([^/]+)\/$/.exec(path);
   if (compareMatch) {
